@@ -158,6 +158,7 @@ docs/LocaleDownloadResult.md
 docs/LocaleDownloadsApi.md
 docs/LocalePreview.md
 docs/LocalePreview1.md
+docs/LocalePreviewGlobal.md
 docs/LocaleReport.md
 docs/LocaleStatistics.md
 docs/LocaleTeamPreview.md
@@ -534,6 +535,7 @@ src/main/java/com/phrase/client/model/LocaleDownloadParams.java
 src/main/java/com/phrase/client/model/LocaleDownloadResult.java
 src/main/java/com/phrase/client/model/LocalePreview.java
 src/main/java/com/phrase/client/model/LocalePreview1.java
+src/main/java/com/phrase/client/model/LocalePreviewGlobal.java
 src/main/java/com/phrase/client/model/LocaleReport.java
 src/main/java/com/phrase/client/model/LocaleStatistics.java
 src/main/java/com/phrase/client/model/LocaleTeamPreview.java
@@ -845,6 +847,7 @@ src/test/java/com/phrase/client/model/LocaleDownloadParamsTest.java
 src/test/java/com/phrase/client/model/LocaleDownloadResultTest.java
 src/test/java/com/phrase/client/model/LocaleDownloadTest.java
 src/test/java/com/phrase/client/model/LocalePreview1Test.java
+src/test/java/com/phrase/client/model/LocalePreviewGlobalTest.java
 src/test/java/com/phrase/client/model/LocalePreviewTest.java
 src/test/java/com/phrase/client/model/LocaleReportTest.java
 src/test/java/com/phrase/client/model/LocaleStatisticsTest.java

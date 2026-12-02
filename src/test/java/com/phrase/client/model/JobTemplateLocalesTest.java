@@ -18,7 +18,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.phrase.client.model.JobTemplatePreview;
-import com.phrase.client.model.LocalePreview;
+import com.phrase.client.model.LocalePreviewGlobal;
 import com.phrase.client.model.LocaleTeamPreview;
 import com.phrase.client.model.LocaleUserPreview;
 import java.io.IOException;

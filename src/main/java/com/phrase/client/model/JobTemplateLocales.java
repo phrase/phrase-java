@@ -19,7 +19,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.phrase.client.model.JobTemplatePreview;
-import com.phrase.client.model.LocalePreview;
+import com.phrase.client.model.LocalePreviewGlobal;
 import com.phrase.client.model.LocaleTeamPreview;
 import com.phrase.client.model.LocaleUserPreview;
 import java.io.IOException;
@@ -44,7 +44,7 @@ public class JobTemplateLocales {
 
   public static final String SERIALIZED_NAME_LOCALE = "locale";
   @SerializedName(SERIALIZED_NAME_LOCALE)
-  private LocalePreview locale;
+  private LocalePreviewGlobal locale;
 
   public static final String SERIALIZED_NAME_USERS = "users";
   @SerializedName(SERIALIZED_NAME_USERS)
@@ -101,7 +101,7 @@ public class JobTemplateLocales {
   }
 
 
-  public JobTemplateLocales locale(LocalePreview locale) {
+  public JobTemplateLocales locale(LocalePreviewGlobal locale) {
     
     this.locale = locale;
     return this;
@@ -113,12 +113,12 @@ public class JobTemplateLocales {
   **/
   @javax.annotation.Nullable
 
-  public LocalePreview getLocale() {
+  public LocalePreviewGlobal getLocale() {
     return locale;
   }
 
 
-  public void setLocale(LocalePreview locale) {
+  public void setLocale(LocalePreviewGlobal locale) {
     this.locale = locale;
   }
 
