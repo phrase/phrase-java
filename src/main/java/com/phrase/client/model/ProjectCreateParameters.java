@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
@@ -274,6 +275,10 @@ public class ProjectCreateParameters {
   public static final String SERIALIZED_NAME_PLACEHOLDER_STYLES = "placeholder_styles";
   @SerializedName(SERIALIZED_NAME_PLACEHOLDER_STYLES)
   private List<String> placeholderStyles;
+
+  public static final String SERIALIZED_NAME_CONTENT_GROUP_ID = "content_group_id";
+  @SerializedName(SERIALIZED_NAME_CONTENT_GROUP_ID)
+  private String contentGroupId;
 
   public ProjectCreateParameters() {
   }
@@ -1093,6 +1098,28 @@ public class ProjectCreateParameters {
     this.placeholderStyles = placeholderStyles;
   }
 
+
+  public ProjectCreateParameters contentGroupId(String contentGroupId) {
+    
+    this.contentGroupId = contentGroupId;
+    return this;
+  }
+
+   /**
+   * Identifier of a Content group to connect to this project. The group must be a user group within the account&#39;s organization; system groups are not allowed. Omit to create the project without a content group. 
+   * @return contentGroupId
+  **/
+  @javax.annotation.Nullable
+
+  public String getContentGroupId() {
+    return contentGroupId;
+  }
+
+
+  public void setContentGroupId(String contentGroupId) {
+    this.contentGroupId = contentGroupId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1137,12 +1164,24 @@ public class ProjectCreateParameters {
         Objects.equals(this.translationKeysSortCollation, projectCreateParameters.translationKeysSortCollation) &&
         Objects.equals(this.defaultEncoding, projectCreateParameters.defaultEncoding) &&
         Objects.equals(this.cldrVersion, projectCreateParameters.cldrVersion) &&
-        Objects.equals(this.placeholderStyles, projectCreateParameters.placeholderStyles);
+        Objects.equals(this.placeholderStyles, projectCreateParameters.placeholderStyles) &&
+        Objects.equals(this.contentGroupId, projectCreateParameters.contentGroupId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, mainFormat, media, sharesTranslationMemory, tmIds, termBaseIds, projectImage, removeProjectImage, accountId, pointOfContact, sourceProjectId, workflow, machineTranslationEnabled, enableBranching, protectMasterBranch, enableAllDataTypeTranslationKeysForTranslators, enableIcuMessageFormat, zeroPluralFormEnabled, autotranslateEnabled, autotranslateCheckNewTranslationKeys, autotranslateCheckNewUploads, autotranslateCheckNewLocales, autotranslateMarkAsUnverified, autotranslateUseMachineTranslation, autotranslateUseTranslationMemory, autotranslateOverwriteUnverifiedTranslations, fallbackForUnverifiedTranslations, autocompleteJobEnabled, jobLockingEnabled, smartSuggestEnabled, smartSuggestUseGlossary, smartSuggestUseMachineTranslation, translationKeysSortCollation, defaultEncoding, cldrVersion, placeholderStyles);
+    return Objects.hash(name, mainFormat, media, sharesTranslationMemory, tmIds, termBaseIds, projectImage, removeProjectImage, accountId, pointOfContact, sourceProjectId, workflow, machineTranslationEnabled, enableBranching, protectMasterBranch, enableAllDataTypeTranslationKeysForTranslators, enableIcuMessageFormat, zeroPluralFormEnabled, autotranslateEnabled, autotranslateCheckNewTranslationKeys, autotranslateCheckNewUploads, autotranslateCheckNewLocales, autotranslateMarkAsUnverified, autotranslateUseMachineTranslation, autotranslateUseTranslationMemory, autotranslateOverwriteUnverifiedTranslations, fallbackForUnverifiedTranslations, autocompleteJobEnabled, jobLockingEnabled, smartSuggestEnabled, smartSuggestUseGlossary, smartSuggestUseMachineTranslation, translationKeysSortCollation, defaultEncoding, cldrVersion, placeholderStyles, contentGroupId);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -1185,6 +1224,7 @@ public class ProjectCreateParameters {
     sb.append("    defaultEncoding: ").append(toIndentedString(defaultEncoding)).append("\n");
     sb.append("    cldrVersion: ").append(toIndentedString(cldrVersion)).append("\n");
     sb.append("    placeholderStyles: ").append(toIndentedString(placeholderStyles)).append("\n");
+    sb.append("    contentGroupId: ").append(toIndentedString(contentGroupId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

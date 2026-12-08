@@ -41,6 +41,7 @@ Name | Type | Description | Notes
 **placeholderStyles** | **List&lt;String&gt;** |  |  [optional]
 **branch** | [**Branch**](Branch.md) |  |  [optional]
 **note** | [**Note**](Note.md) |  |  [optional]
+**contentGroupId** | **String** | Identifier of the Content group connected to this project. Returns null when no content group is set. For branch projects, the value is inherited from the main project.  |  [optional]
 
 
 

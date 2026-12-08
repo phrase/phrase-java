@@ -41,6 +41,7 @@ Name | Type | Description | Notes
 **smartSuggestUseMachineTranslation** | **Boolean** | (Optional) Allow Smart Suggest to source suggestions from machine translation. |  [optional]
 **translationKeysSortCollation** | [**TranslationKeysSortCollationEnum**](#TranslationKeysSortCollationEnum) | (Optional) Collation used when sorting translation keys alphabetically. |  [optional]
 **cldrVersion** | **String** | (Optional) CLDR plural-rule version used by the project. Pass &#x60;legacy&#x60; for pre-CLDR pluralization behaviour, or a CLDR version string such as &#x60;cldr48&#x60;. Also used as the default version for the ICU skeleton endpoint (&#x60;POST /icu/skeleton&#x60;) when its own &#x60;cldr_version&#x60; parameter is omitted. |  [optional]
+**contentGroupId** | **String** | Identifier of a Content group to connect to this project. Send an empty string to remove the content group. The group must be a user group within the account&#39;s organization; system groups are not allowed. Omitting this field leaves the content group unchanged. An unchanged value is not re-verified against Control Hub.  |  [optional]
 
 
 

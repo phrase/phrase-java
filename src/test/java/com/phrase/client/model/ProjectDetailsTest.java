@@ -27,6 +27,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.Assert;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -324,6 +325,14 @@ public class ProjectDetailsTest {
     @Test
     public void noteTest() {
         // TODO: test note
+    }
+
+    /**
+     * Test the property 'contentGroupId'
+     */
+    @Test
+    public void contentGroupIdTest() {
+        // TODO: test contentGroupId
     }
 
 }

@@ -322,4 +322,12 @@ public class ProjectUpdateParametersTest {
         // TODO: test cldrVersion
     }
 
+    /**
+     * Test the property 'contentGroupId'
+     */
+    @Test
+    public void contentGroupIdTest() {
+        // TODO: test contentGroupId
+    }
+
 }

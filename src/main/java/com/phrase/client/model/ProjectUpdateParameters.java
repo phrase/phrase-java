@@ -272,6 +272,10 @@ public class ProjectUpdateParameters {
   @SerializedName(SERIALIZED_NAME_CLDR_VERSION)
   private String cldrVersion;
 
+  public static final String SERIALIZED_NAME_CONTENT_GROUP_ID = "content_group_id";
+  @SerializedName(SERIALIZED_NAME_CONTENT_GROUP_ID)
+  private String contentGroupId;
+
   public ProjectUpdateParameters() {
   }
 
@@ -1068,6 +1072,28 @@ public class ProjectUpdateParameters {
     this.cldrVersion = cldrVersion;
   }
 
+
+  public ProjectUpdateParameters contentGroupId(String contentGroupId) {
+    
+    this.contentGroupId = contentGroupId;
+    return this;
+  }
+
+   /**
+   * Identifier of a Content group to connect to this project. Send an empty string to remove the content group. The group must be a user group within the account&#39;s organization; system groups are not allowed. Omitting this field leaves the content group unchanged. An unchanged value is not re-verified against Control Hub. 
+   * @return contentGroupId
+  **/
+  @javax.annotation.Nullable
+
+  public String getContentGroupId() {
+    return contentGroupId;
+  }
+
+
+  public void setContentGroupId(String contentGroupId) {
+    this.contentGroupId = contentGroupId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1111,7 +1137,8 @@ public class ProjectUpdateParameters {
         Objects.equals(this.smartSuggestUseGlossary, projectUpdateParameters.smartSuggestUseGlossary) &&
         Objects.equals(this.smartSuggestUseMachineTranslation, projectUpdateParameters.smartSuggestUseMachineTranslation) &&
         Objects.equals(this.translationKeysSortCollation, projectUpdateParameters.translationKeysSortCollation) &&
-        Objects.equals(this.cldrVersion, projectUpdateParameters.cldrVersion);
+        Objects.equals(this.cldrVersion, projectUpdateParameters.cldrVersion) &&
+        Objects.equals(this.contentGroupId, projectUpdateParameters.contentGroupId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1120,7 +1147,7 @@ public class ProjectUpdateParameters {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, name, pointOfContact, mainFormat, media, sharesTranslationMemory, tmIds, termBaseIds, projectImage, removeProjectImage, workflow, machineTranslationEnabled, enableBranching, protectMasterBranch, enableAllDataTypeTranslationKeysForTranslators, enableIcuMessageFormat, zeroPluralFormEnabled, autotranslateEnabled, autotranslateCheckNewTranslationKeys, autotranslateCheckNewUploads, autotranslateCheckNewLocales, autotranslateMarkAsUnverified, autotranslateUseMachineTranslation, autotranslateUseTranslationMemory, autotranslateOverwriteUnverifiedTranslations, fallbackForUnverifiedTranslations, defaultEncoding, placeholderStyles, autocompleteJobEnabled, jobLockingEnabled, smartSuggestEnabled, smartSuggestUseGlossary, smartSuggestUseMachineTranslation, translationKeysSortCollation, cldrVersion);
+    return Objects.hash(accountId, name, pointOfContact, mainFormat, media, sharesTranslationMemory, tmIds, termBaseIds, projectImage, removeProjectImage, workflow, machineTranslationEnabled, enableBranching, protectMasterBranch, enableAllDataTypeTranslationKeysForTranslators, enableIcuMessageFormat, zeroPluralFormEnabled, autotranslateEnabled, autotranslateCheckNewTranslationKeys, autotranslateCheckNewUploads, autotranslateCheckNewLocales, autotranslateMarkAsUnverified, autotranslateUseMachineTranslation, autotranslateUseTranslationMemory, autotranslateOverwriteUnverifiedTranslations, fallbackForUnverifiedTranslations, defaultEncoding, placeholderStyles, autocompleteJobEnabled, jobLockingEnabled, smartSuggestEnabled, smartSuggestUseGlossary, smartSuggestUseMachineTranslation, translationKeysSortCollation, cldrVersion, contentGroupId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1169,6 +1196,7 @@ public class ProjectUpdateParameters {
     sb.append("    smartSuggestUseMachineTranslation: ").append(toIndentedString(smartSuggestUseMachineTranslation)).append("\n");
     sb.append("    translationKeysSortCollation: ").append(toIndentedString(translationKeysSortCollation)).append("\n");
     sb.append("    cldrVersion: ").append(toIndentedString(cldrVersion)).append("\n");
+    sb.append("    contentGroupId: ").append(toIndentedString(contentGroupId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

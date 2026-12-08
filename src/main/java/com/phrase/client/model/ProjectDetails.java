@@ -28,6 +28,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
@@ -222,6 +223,10 @@ public class ProjectDetails {
   public static final String SERIALIZED_NAME_NOTE = "note";
   @SerializedName(SERIALIZED_NAME_NOTE)
   private Note note;
+
+  public static final String SERIALIZED_NAME_CONTENT_GROUP_ID = "content_group_id";
+  @SerializedName(SERIALIZED_NAME_CONTENT_GROUP_ID)
+  private String contentGroupId;
 
   public ProjectDetails() {
   }
@@ -1003,6 +1008,28 @@ public class ProjectDetails {
     this.note = note;
   }
 
+
+  public ProjectDetails contentGroupId(String contentGroupId) {
+    
+    this.contentGroupId = contentGroupId;
+    return this;
+  }
+
+   /**
+   * Identifier of the Content group connected to this project. Returns null when no content group is set. For branch projects, the value is inherited from the main project. 
+   * @return contentGroupId
+  **/
+  @javax.annotation.Nullable
+
+  public String getContentGroupId() {
+    return contentGroupId;
+  }
+
+
+  public void setContentGroupId(String contentGroupId) {
+    this.contentGroupId = contentGroupId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1046,12 +1073,24 @@ public class ProjectDetails {
         Objects.equals(this.jobLockingEnabled, projectDetails.jobLockingEnabled) &&
         Objects.equals(this.placeholderStyles, projectDetails.placeholderStyles) &&
         Objects.equals(this.branch, projectDetails.branch) &&
-        Objects.equals(this.note, projectDetails.note);
+        Objects.equals(this.note, projectDetails.note) &&
+        Objects.equals(this.contentGroupId, projectDetails.contentGroupId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, slug, mainFormat, projectImageUrl, media, account, space, pointOfContact, createdAt, updatedAt, sharesTranslationMemory, machineTranslationEnabled, zeroPluralFormEnabled, enableAllDataTypeTranslationKeysForTranslators, enableIcuMessageFormat, enableBranching, protectMasterBranch, autotranslateEnabled, autotranslateCheckNewTranslationKeys, autotranslateCheckNewUploads, autotranslateCheckNewLocales, autotranslateMarkAsUnverified, autotranslateUseMachineTranslation, autotranslateUseTranslationMemory, autotranslateOverwriteUnverifiedTranslations, fallbackForUnverifiedTranslations, autocompleteJobEnabled, defaultEncoding, cldrVersion, translationKeysSortCollation, jobLockingEnabled, placeholderStyles, branch, note);
+    return Objects.hash(id, name, slug, mainFormat, projectImageUrl, media, account, space, pointOfContact, createdAt, updatedAt, sharesTranslationMemory, machineTranslationEnabled, zeroPluralFormEnabled, enableAllDataTypeTranslationKeysForTranslators, enableIcuMessageFormat, enableBranching, protectMasterBranch, autotranslateEnabled, autotranslateCheckNewTranslationKeys, autotranslateCheckNewUploads, autotranslateCheckNewLocales, autotranslateMarkAsUnverified, autotranslateUseMachineTranslation, autotranslateUseTranslationMemory, autotranslateOverwriteUnverifiedTranslations, fallbackForUnverifiedTranslations, autocompleteJobEnabled, defaultEncoding, cldrVersion, translationKeysSortCollation, jobLockingEnabled, placeholderStyles, branch, note, contentGroupId);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -1093,6 +1132,7 @@ public class ProjectDetails {
     sb.append("    placeholderStyles: ").append(toIndentedString(placeholderStyles)).append("\n");
     sb.append("    branch: ").append(toIndentedString(branch)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    contentGroupId: ").append(toIndentedString(contentGroupId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
