@@ -39,6 +39,10 @@ public class RepoSyncUpdateParameters {
   @SerializedName(SERIALIZED_NAME_OWNER_ID)
   private String ownerId;
 
+  public static final String SERIALIZED_NAME_ACCESS_TOKEN = "access_token";
+  @SerializedName(SERIALIZED_NAME_ACCESS_TOKEN)
+  private String accessToken;
+
   /**
    * Gets or Sets exportTriggers
    */
@@ -143,6 +147,28 @@ public class RepoSyncUpdateParameters {
   }
 
 
+  public RepoSyncUpdateParameters accessToken(String accessToken) {
+    
+    this.accessToken = accessToken;
+    return this;
+  }
+
+   /**
+   * New access token for the sync. Only accepted for syncs that connect via a personal or self-hosted access token. The new token must be able to access the same repository the sync is already configured for. Never returned in the response. 
+   * @return accessToken
+  **/
+  @javax.annotation.Nullable
+
+  public String getAccessToken() {
+    return accessToken;
+  }
+
+
+  public void setAccessToken(String accessToken) {
+    this.accessToken = accessToken;
+  }
+
+
   public RepoSyncUpdateParameters exportTriggers(List<ExportTriggersEnum> exportTriggers) {
     
     this.exportTriggers = exportTriggers;
@@ -205,13 +231,14 @@ public class RepoSyncUpdateParameters {
     RepoSyncUpdateParameters repoSyncUpdateParameters = (RepoSyncUpdateParameters) o;
     return Objects.equals(this.name, repoSyncUpdateParameters.name) &&
         Objects.equals(this.ownerId, repoSyncUpdateParameters.ownerId) &&
+        Objects.equals(this.accessToken, repoSyncUpdateParameters.accessToken) &&
         Objects.equals(this.exportTriggers, repoSyncUpdateParameters.exportTriggers) &&
         Objects.equals(this.exportSchedule, repoSyncUpdateParameters.exportSchedule);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, ownerId, exportTriggers, exportSchedule);
+    return Objects.hash(name, ownerId, accessToken, exportTriggers, exportSchedule);
   }
 
   @Override
@@ -220,6 +247,7 @@ public class RepoSyncUpdateParameters {
     sb.append("class RepoSyncUpdateParameters {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    ownerId: ").append(toIndentedString(ownerId)).append("\n");
+    sb.append("    accessToken: ").append(toIndentedString(accessToken)).append("\n");
     sb.append("    exportTriggers: ").append(toIndentedString(exportTriggers)).append("\n");
     sb.append("    exportSchedule: ").append(toIndentedString(exportSchedule)).append("\n");
     sb.append("}");

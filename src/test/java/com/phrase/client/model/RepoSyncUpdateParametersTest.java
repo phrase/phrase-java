@@ -58,6 +58,14 @@ public class RepoSyncUpdateParametersTest {
     }
 
     /**
+     * Test the property 'accessToken'
+     */
+    @Test
+    public void accessTokenTest() {
+        // TODO: test accessToken
+    }
+
+    /**
      * Test the property 'exportTriggers'
      */
     @Test
