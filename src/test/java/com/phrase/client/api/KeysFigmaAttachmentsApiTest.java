@@ -13,6 +13,8 @@
 package com.phrase.client.api;
 
 import com.phrase.client.ApiException;
+import com.phrase.client.model.DocumentDelete422Response;
+import com.phrase.client.model.FigmaAttachmentKeysCreateParameters;
 import org.junit.Test;
 import org.junit.Ignore;
 
@@ -33,7 +35,7 @@ public class KeysFigmaAttachmentsApiTest {
     /**
      * Attach the Figma attachment to a key
      *
-     * Attach the Figma attachment to a key
+     * Attach the Figma attachment to a key.
      *
      * @throws ApiException
      *          if the Api call fails
@@ -42,10 +44,9 @@ public class KeysFigmaAttachmentsApiTest {
     public void figmaAttachmentAttachToKeyTest() throws ApiException {
         String projectId = null;
         String figmaAttachmentId = null;
-        String id = null;
+        FigmaAttachmentKeysCreateParameters figmaAttachmentKeysCreateParameters = null;
         String xPhraseAppOTP = null;
-        String branch = null;
-        api.figmaAttachmentAttachToKey(projectId, figmaAttachmentId, id, xPhraseAppOTP, branch);
+        api.figmaAttachmentAttachToKey(projectId, figmaAttachmentId, figmaAttachmentKeysCreateParameters, xPhraseAppOTP);
 
         // TODO: test validations
     }

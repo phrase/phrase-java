@@ -70,6 +70,7 @@ docs/Error.md
 docs/ErrorError.md
 docs/FigmaAttachment.md
 docs/FigmaAttachmentCreateParameters.md
+docs/FigmaAttachmentKeysCreateParameters.md
 docs/FigmaAttachmentUpdateParameters.md
 docs/FigmaAttachmentsApi.md
 docs/Format.md
@@ -465,6 +466,7 @@ src/main/java/com/phrase/client/model/Error.java
 src/main/java/com/phrase/client/model/ErrorError.java
 src/main/java/com/phrase/client/model/FigmaAttachment.java
 src/main/java/com/phrase/client/model/FigmaAttachmentCreateParameters.java
+src/main/java/com/phrase/client/model/FigmaAttachmentKeysCreateParameters.java
 src/main/java/com/phrase/client/model/FigmaAttachmentUpdateParameters.java
 src/main/java/com/phrase/client/model/Format.java
 src/main/java/com/phrase/client/model/Glossary.java
@@ -778,6 +780,7 @@ src/test/java/com/phrase/client/model/DocumentTest.java
 src/test/java/com/phrase/client/model/ErrorErrorTest.java
 src/test/java/com/phrase/client/model/ErrorTest.java
 src/test/java/com/phrase/client/model/FigmaAttachmentCreateParametersTest.java
+src/test/java/com/phrase/client/model/FigmaAttachmentKeysCreateParametersTest.java
 src/test/java/com/phrase/client/model/FigmaAttachmentTest.java
 src/test/java/com/phrase/client/model/FigmaAttachmentUpdateParametersTest.java
 src/test/java/com/phrase/client/model/FormatTest.java

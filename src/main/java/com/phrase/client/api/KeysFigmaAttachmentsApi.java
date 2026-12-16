@@ -26,6 +26,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.phrase.client.model.DocumentDelete422Response;
+import com.phrase.client.model.FigmaAttachmentKeysCreateParameters;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -56,9 +58,8 @@ public class KeysFigmaAttachmentsApi {
      * Build call for figmaAttachmentAttachToKey
      * @param projectId Project ID (required)
      * @param figmaAttachmentId Figma attachment ID (required)
-     * @param id ID (required)
+     * @param figmaAttachmentKeysCreateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
-     * @param branch specify the branch to use (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -67,25 +68,23 @@ public class KeysFigmaAttachmentsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 204 </td><td> The resource was deleted successfully. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 400 </td><td> Bad request. The request could not be parsed or a parameter failed validation. Verify the request body, the content type, and the parameter types, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized. Authentication failed because the access token is missing, expired, or invalid. Supply a valid access token and retry. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. The credentials are valid but not permitted for this request: the access token may lack the required scope, the user may lack permission on the resource, or the account plan may not include the feature. Use a token with the required scope on an account and user that hold the necessary permissions. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 404 </td><td> Not found. The requested resource does not exist or is not visible to the authenticated user. Verify the identifiers in the request path and that the token has access to them, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable entity. The request was well-formed but failed validation. The response body lists each offending field in the &#x60;errors&#x60; array, with its resource, field, and a human-readable message. Correct the listed fields and retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call figmaAttachmentAttachToKeyCall(String projectId, String figmaAttachmentId, String id, String xPhraseAppOTP, String branch, final ApiCallback _callback) throws ApiException {
-        Object localVarPostBody = null;
+    public okhttp3.Call figmaAttachmentAttachToKeyCall(String projectId, String figmaAttachmentId, FigmaAttachmentKeysCreateParameters figmaAttachmentKeysCreateParameters, String xPhraseAppOTP, final ApiCallback _callback) throws ApiException {
+        Object localVarPostBody = figmaAttachmentKeysCreateParameters;
 
         // create path and map variables
         String localVarPath = "/projects/{project_id}/figma_attachments/{figma_attachment_id}/keys"
             .replaceAll("\\{" + "project_id" + "\\}", localVarApiClient.escapeString(projectId.toString()))
-            .replaceAll("\\{" + "figma_attachment_id" + "\\}", localVarApiClient.escapeString(figmaAttachmentId.toString()))
-            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+            .replaceAll("\\{" + "figma_attachment_id" + "\\}", localVarApiClient.escapeString(figmaAttachmentId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        if (branch != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("branch", branch));
-        }
-
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         if (xPhraseAppOTP != null) {
             localVarHeaderParams.put("X-PhraseApp-OTP", localVarApiClient.parameterToString(xPhraseAppOTP));
@@ -94,7 +93,7 @@ public class KeysFigmaAttachmentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
         final String[] localVarAccepts = {
-            
+            "application/json"
         };
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
         if (localVarAccept != null) {
@@ -102,7 +101,7 @@ public class KeysFigmaAttachmentsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
@@ -112,7 +111,7 @@ public class KeysFigmaAttachmentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call figmaAttachmentAttachToKeyValidateBeforeCall(String projectId, String figmaAttachmentId, String id, String xPhraseAppOTP, String branch, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call figmaAttachmentAttachToKeyValidateBeforeCall(String projectId, String figmaAttachmentId, FigmaAttachmentKeysCreateParameters figmaAttachmentKeysCreateParameters, String xPhraseAppOTP, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'projectId' is set
         if (projectId == null) {
@@ -124,47 +123,48 @@ public class KeysFigmaAttachmentsApi {
             throw new ApiException("Missing the required parameter 'figmaAttachmentId' when calling figmaAttachmentAttachToKey(Async)");
         }
         
-        // verify the required parameter 'id' is set
-        if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling figmaAttachmentAttachToKey(Async)");
+        // verify the required parameter 'figmaAttachmentKeysCreateParameters' is set
+        if (figmaAttachmentKeysCreateParameters == null) {
+            throw new ApiException("Missing the required parameter 'figmaAttachmentKeysCreateParameters' when calling figmaAttachmentAttachToKey(Async)");
         }
         
 
-        okhttp3.Call localVarCall = figmaAttachmentAttachToKeyCall(projectId, figmaAttachmentId, id, xPhraseAppOTP, branch, _callback);
+        okhttp3.Call localVarCall = figmaAttachmentAttachToKeyCall(projectId, figmaAttachmentId, figmaAttachmentKeysCreateParameters, xPhraseAppOTP, _callback);
         return localVarCall;
 
     }
 
     /**
      * Attach the Figma attachment to a key
-     * Attach the Figma attachment to a key
+     * Attach the Figma attachment to a key.
      * @param projectId Project ID (required)
      * @param figmaAttachmentId Figma attachment ID (required)
-     * @param id ID (required)
+     * @param figmaAttachmentKeysCreateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
-     * @param branch specify the branch to use (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 204 </td><td> The resource was deleted successfully. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 400 </td><td> Bad request. The request could not be parsed or a parameter failed validation. Verify the request body, the content type, and the parameter types, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized. Authentication failed because the access token is missing, expired, or invalid. Supply a valid access token and retry. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. The credentials are valid but not permitted for this request: the access token may lack the required scope, the user may lack permission on the resource, or the account plan may not include the feature. Use a token with the required scope on an account and user that hold the necessary permissions. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 404 </td><td> Not found. The requested resource does not exist or is not visible to the authenticated user. Verify the identifiers in the request path and that the token has access to them, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable entity. The request was well-formed but failed validation. The response body lists each offending field in the &#x60;errors&#x60; array, with its resource, field, and a human-readable message. Correct the listed fields and retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public void figmaAttachmentAttachToKey(String projectId, String figmaAttachmentId, String id, String xPhraseAppOTP, String branch) throws ApiException {
-        figmaAttachmentAttachToKeyWithHttpInfo(projectId, figmaAttachmentId, id, xPhraseAppOTP, branch);
+    public void figmaAttachmentAttachToKey(String projectId, String figmaAttachmentId, FigmaAttachmentKeysCreateParameters figmaAttachmentKeysCreateParameters, String xPhraseAppOTP) throws ApiException {
+        figmaAttachmentAttachToKeyWithHttpInfo(projectId, figmaAttachmentId, figmaAttachmentKeysCreateParameters, xPhraseAppOTP);
     }
 
     /**
      * Attach the Figma attachment to a key
-     * Attach the Figma attachment to a key
+     * Attach the Figma attachment to a key.
      * @param projectId Project ID (required)
      * @param figmaAttachmentId Figma attachment ID (required)
-     * @param id ID (required)
+     * @param figmaAttachmentKeysCreateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
-     * @param branch specify the branch to use (optional)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -172,23 +172,25 @@ public class KeysFigmaAttachmentsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 204 </td><td> The resource was deleted successfully. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 400 </td><td> Bad request. The request could not be parsed or a parameter failed validation. Verify the request body, the content type, and the parameter types, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized. Authentication failed because the access token is missing, expired, or invalid. Supply a valid access token and retry. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. The credentials are valid but not permitted for this request: the access token may lack the required scope, the user may lack permission on the resource, or the account plan may not include the feature. Use a token with the required scope on an account and user that hold the necessary permissions. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 404 </td><td> Not found. The requested resource does not exist or is not visible to the authenticated user. Verify the identifiers in the request path and that the token has access to them, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable entity. The request was well-formed but failed validation. The response body lists each offending field in the &#x60;errors&#x60; array, with its resource, field, and a human-readable message. Correct the listed fields and retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Void> figmaAttachmentAttachToKeyWithHttpInfo(String projectId, String figmaAttachmentId, String id, String xPhraseAppOTP, String branch) throws ApiException {
-        okhttp3.Call localVarCall = figmaAttachmentAttachToKeyValidateBeforeCall(projectId, figmaAttachmentId, id, xPhraseAppOTP, branch, null);
+    public ApiResponse<Void> figmaAttachmentAttachToKeyWithHttpInfo(String projectId, String figmaAttachmentId, FigmaAttachmentKeysCreateParameters figmaAttachmentKeysCreateParameters, String xPhraseAppOTP) throws ApiException {
+        okhttp3.Call localVarCall = figmaAttachmentAttachToKeyValidateBeforeCall(projectId, figmaAttachmentId, figmaAttachmentKeysCreateParameters, xPhraseAppOTP, null);
         return localVarApiClient.execute(localVarCall);
     }
 
     /**
      * Attach the Figma attachment to a key (asynchronously)
-     * Attach the Figma attachment to a key
+     * Attach the Figma attachment to a key.
      * @param projectId Project ID (required)
      * @param figmaAttachmentId Figma attachment ID (required)
-     * @param id ID (required)
+     * @param figmaAttachmentKeysCreateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
-     * @param branch specify the branch to use (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -197,13 +199,16 @@ public class KeysFigmaAttachmentsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 204 </td><td> The resource was deleted successfully. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 400 </td><td> Bad request. The request could not be parsed or a parameter failed validation. Verify the request body, the content type, and the parameter types, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized. Authentication failed because the access token is missing, expired, or invalid. Supply a valid access token and retry. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden. The credentials are valid but not permitted for this request: the access token may lack the required scope, the user may lack permission on the resource, or the account plan may not include the feature. Use a token with the required scope on an account and user that hold the necessary permissions. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 404 </td><td> Not found. The requested resource does not exist or is not visible to the authenticated user. Verify the identifiers in the request path and that the token has access to them, then retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable entity. The request was well-formed but failed validation. The response body lists each offending field in the &#x60;errors&#x60; array, with its resource, field, and a human-readable message. Correct the listed fields and retry. </td><td>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call figmaAttachmentAttachToKeyAsync(String projectId, String figmaAttachmentId, String id, String xPhraseAppOTP, String branch, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call figmaAttachmentAttachToKeyAsync(String projectId, String figmaAttachmentId, FigmaAttachmentKeysCreateParameters figmaAttachmentKeysCreateParameters, String xPhraseAppOTP, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = figmaAttachmentAttachToKeyValidateBeforeCall(projectId, figmaAttachmentId, id, xPhraseAppOTP, branch, _callback);
+        okhttp3.Call localVarCall = figmaAttachmentAttachToKeyValidateBeforeCall(projectId, figmaAttachmentId, figmaAttachmentKeysCreateParameters, xPhraseAppOTP, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
