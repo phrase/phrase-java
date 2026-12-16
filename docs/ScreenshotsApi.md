@@ -49,8 +49,8 @@ public class Example {
     File filename = new File("/path/to/file"); // File | Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422.
     String xPhraseAppOTP = "xPhraseAppOTP_example"; // String | Two-Factor-Authentication token (optional)
     String branch = "branch_example"; // String | specify the branch to use
-    String name = "name_example"; // String | Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
-    String description = "description_example"; // String | Optional free-text description of the screenshot.
+    String name = "name_example"; // String | Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
+    String description = "description_example"; // String | Description of the screenshot. Optional.
     try {
       Screenshot result = apiInstance.screenshotCreate(projectId, filename, xPhraseAppOTP, branch, name, description);
       System.out.println(result);
@@ -73,8 +73,8 @@ Name | Type | Description  | Notes
  **filename** | **File**| Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. |
  **xPhraseAppOTP** | **String**| Two-Factor-Authentication token (optional) | [optional]
  **branch** | **String**| specify the branch to use | [optional]
- **name** | **String**| Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. | [optional]
- **description** | **String**| Optional free-text description of the screenshot. | [optional]
+ **name** | **String**| Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. | [optional]
+ **description** | **String**| Description of the screenshot. Optional. | [optional]
 
 ### Return type
 
@@ -274,7 +274,7 @@ Name | Type | Description  | Notes
 
 Update a screenshot
 
-Update an existing screenshot.
+Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
 
 ### Example
 ```java

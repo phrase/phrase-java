@@ -62,8 +62,8 @@ public class ScreenshotsApi {
      * @param filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
-     * @param name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param description Optional free-text description of the screenshot. (optional)
+     * @param name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param description Description of the screenshot. Optional. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -155,8 +155,8 @@ public class ScreenshotsApi {
      * @param filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
-     * @param name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param description Optional free-text description of the screenshot. (optional)
+     * @param name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param description Description of the screenshot. Optional. (optional)
      * @return Screenshot
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -183,8 +183,8 @@ public class ScreenshotsApi {
      * @param filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
-     * @param name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param description Optional free-text description of the screenshot. (optional)
+     * @param name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param description Description of the screenshot. Optional. (optional)
      * @return ApiResponse&lt;Screenshot&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -212,8 +212,8 @@ public class ScreenshotsApi {
      * @param filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
-     * @param name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param description Optional free-text description of the screenshot. (optional)
+     * @param name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param description Description of the screenshot. Optional. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -632,7 +632,7 @@ public class ScreenshotsApi {
 
     /**
      * Update a screenshot
-     * Update an existing screenshot.
+     * Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
      * @param projectId Project ID (required)
      * @param id ID (required)
      * @param screenshotUpdateParameters  (required)
@@ -658,7 +658,7 @@ public class ScreenshotsApi {
 
     /**
      * Update a screenshot
-     * Update an existing screenshot.
+     * Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
      * @param projectId Project ID (required)
      * @param id ID (required)
      * @param screenshotUpdateParameters  (required)
@@ -685,7 +685,7 @@ public class ScreenshotsApi {
 
     /**
      * Update a screenshot (asynchronously)
-     * Update an existing screenshot.
+     * Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
      * @param projectId Project ID (required)
      * @param id ID (required)
      * @param screenshotUpdateParameters  (required)

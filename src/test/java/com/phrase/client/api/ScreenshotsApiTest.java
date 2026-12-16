@@ -96,7 +96,7 @@ public class ScreenshotsApiTest {
     /**
      * Update a screenshot
      *
-     * Update an existing screenshot.
+     * Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
      *
      * @throws ApiException
      *          if the Api call fails

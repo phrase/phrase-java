@@ -78,7 +78,7 @@ public class ScreenshotUpdateParameters {
   }
 
    /**
-   * Name of the screenshot
+   * Display name of the screenshot. Must be unique within the project (case-insensitive). Must not be empty. Omit to leave unchanged.
    * @return name
   **/
   @javax.annotation.Nullable
@@ -122,9 +122,11 @@ public class ScreenshotUpdateParameters {
   }
 
    /**
-   * Screenshot file
+   * Ignored. The image file of an existing screenshot cannot be changed; delete the screenshot and create a new one instead.
    * @return filename
+   * @deprecated
   **/
+  @Deprecated
   @javax.annotation.Nullable
 
   public File getFilename() {
