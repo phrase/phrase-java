@@ -54,7 +54,7 @@ public class KeysFigmaAttachmentsApiTest {
     /**
      * Detach the Figma attachment from a key
      *
-     * Detach the Figma attachment from a key
+     * Detach the Figma attachment from a key.
      *
      * @throws ApiException
      *          if the Api call fails
