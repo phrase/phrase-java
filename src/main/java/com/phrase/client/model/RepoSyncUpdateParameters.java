@@ -154,7 +154,7 @@ public class RepoSyncUpdateParameters {
   }
 
    /**
-   * New access token for the sync. Only accepted for syncs that connect via a personal or self-hosted access token. The new token must be able to access the same repository the sync is already configured for. Never returned in the response. 
+   * Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns &#x60;422&#x60; for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the &#x60;access_token&#x60; query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. 
    * @return accessToken
   **/
   @javax.annotation.Nullable

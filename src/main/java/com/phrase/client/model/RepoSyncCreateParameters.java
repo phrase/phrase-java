@@ -417,7 +417,7 @@ public class RepoSyncCreateParameters {
   }
 
    /**
-   * Personal access token for the Git provider. Required when &#x60;connection_type&#x60; is &#x60;token&#x60; or &#x60;self_hosted&#x60;. Not used for &#x60;github_app&#x60;.
+   * Personal access token for the git provider. Required when &#x60;connection_type&#x60; is &#x60;token&#x60; or &#x60;self_hosted&#x60;; not used for &#x60;github_app&#x60;. Accepted only when the request is authenticated via an &#x60;Authorization: Bearer&#x60; header or HTTP Basic credentials. When the request is authenticated via the &#x60;access_token&#x60; query or body parameter, this field is not accepted and the request returns &#x60;422&#x60;. 
    * @return accessToken
   **/
   @javax.annotation.Nullable
