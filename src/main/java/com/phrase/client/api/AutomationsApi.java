@@ -80,7 +80,7 @@ public class AutomationsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/accounts/{account_id}/automations/{automation_id}/activate"
+        String localVarPath = "/accounts/{account_id}/automations/{id}/activate"
             .replaceAll("\\{" + "account_id" + "\\}", localVarApiClient.escapeString(accountId.toString()))
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
@@ -385,7 +385,7 @@ public class AutomationsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/accounts/{account_id}/automations/{automation_id}/deactivate"
+        String localVarPath = "/accounts/{account_id}/automations/{id}/deactivate"
             .replaceAll("\\{" + "account_id" + "\\}", localVarApiClient.escapeString(accountId.toString()))
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
@@ -537,7 +537,7 @@ public class AutomationsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/accounts/{account_id}/automations/{automation_id}"
+        String localVarPath = "/accounts/{account_id}/automations/{id}"
             .replaceAll("\\{" + "account_id" + "\\}", localVarApiClient.escapeString(accountId.toString()))
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
@@ -682,7 +682,7 @@ public class AutomationsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/accounts/{account_id}/automations/{automation_id}"
+        String localVarPath = "/accounts/{account_id}/automations/{id}"
             .replaceAll("\\{" + "account_id" + "\\}", localVarApiClient.escapeString(accountId.toString()))
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
@@ -832,7 +832,7 @@ public class AutomationsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/accounts/{account_id}/automations/{automation_id}/trigger"
+        String localVarPath = "/accounts/{account_id}/automations/{id}/trigger"
             .replaceAll("\\{" + "account_id" + "\\}", localVarApiClient.escapeString(accountId.toString()))
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
@@ -982,7 +982,7 @@ public class AutomationsApi {
         Object localVarPostBody = automationsCreateParameters1;
 
         // create path and map variables
-        String localVarPath = "/accounts/{account_id}/automations/{automation_id}"
+        String localVarPath = "/accounts/{account_id}/automations/{id}"
             .replaceAll("\\{" + "account_id" + "\\}", localVarApiClient.escapeString(accountId.toString()))
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
@@ -1124,7 +1124,7 @@ public class AutomationsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1201,7 +1201,7 @@ public class AutomationsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @return List&lt;Automation&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1226,7 +1226,7 @@ public class AutomationsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @return ApiResponse&lt;List&lt;Automation&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1252,7 +1252,7 @@ public class AutomationsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

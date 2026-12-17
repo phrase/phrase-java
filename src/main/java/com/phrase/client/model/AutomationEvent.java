@@ -169,6 +169,55 @@ public class AutomationEvent {
   @SerializedName(SERIALIZED_NAME_DETAILS)
   private String details;
 
+  /**
+   * Why a successful run created no job on purpose; null otherwise.
+   */
+  @JsonAdapter(SkipReasonEnum.Adapter.class)
+  public enum SkipReasonEnum {
+    BELOW_MINIMUM_KEY_COUNT("below_minimum_key_count");
+
+    private String value;
+
+    SkipReasonEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SkipReasonEnum fromValue(String value) {
+      for (SkipReasonEnum b : SkipReasonEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<SkipReasonEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SkipReasonEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SkipReasonEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SkipReasonEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SKIP_REASON = "skip_reason";
+  @SerializedName(SERIALIZED_NAME_SKIP_REASON)
+  private SkipReasonEnum skipReason;
+
   public AutomationEvent() {
   }
 
@@ -377,6 +426,28 @@ public class AutomationEvent {
     this.details = details;
   }
 
+
+  public AutomationEvent skipReason(SkipReasonEnum skipReason) {
+    
+    this.skipReason = skipReason;
+    return this;
+  }
+
+   /**
+   * Why a successful run created no job on purpose; null otherwise.
+   * @return skipReason
+  **/
+  @javax.annotation.Nullable
+
+  public SkipReasonEnum getSkipReason() {
+    return skipReason;
+  }
+
+
+  public void setSkipReason(SkipReasonEnum skipReason) {
+    this.skipReason = skipReason;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -394,7 +465,8 @@ public class AutomationEvent {
         Objects.equals(this.jobsCreated, automationEvent.jobsCreated) &&
         Objects.equals(this.jobIds, automationEvent.jobIds) &&
         Objects.equals(this.project, automationEvent.project) &&
-        Objects.equals(this.details, automationEvent.details);
+        Objects.equals(this.details, automationEvent.details) &&
+        Objects.equals(this.skipReason, automationEvent.skipReason);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -403,7 +475,7 @@ public class AutomationEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, automationId, state, triggeredBy, createdAt, jobsCreated, jobIds, project, details);
+    return Objects.hash(id, automationId, state, triggeredBy, createdAt, jobsCreated, jobIds, project, details, skipReason);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -426,6 +498,7 @@ public class AutomationEvent {
     sb.append("    jobIds: ").append(toIndentedString(jobIds)).append("\n");
     sb.append("    project: ").append(toIndentedString(project)).append("\n");
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append("    skipReason: ").append(toIndentedString(skipReason)).append("\n");
     sb.append("}");
     return sb.toString();
   }

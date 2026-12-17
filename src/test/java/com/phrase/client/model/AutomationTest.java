@@ -17,7 +17,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.phrase.client.model.Account;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -156,11 +155,11 @@ public class AutomationTest {
     }
 
     /**
-     * Test the property 'account'
+     * Test the property 'minimumKeyCount'
      */
     @Test
-    public void accountTest() {
-        // TODO: test account
+    public void minimumKeyCountTest() {
+        // TODO: test minimumKeyCount
     }
 
     /**

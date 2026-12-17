@@ -41,7 +41,9 @@ public class AutomationsCreateParameters {
   public enum TriggerEnum {
     SCHEDULE("schedule"),
     
-    UPLOAD("upload");
+    UPLOAD("upload"),
+    
+    UPLOAD_BATCH("upload_batch");
 
     private String value;
 
@@ -153,6 +155,10 @@ public class AutomationsCreateParameters {
   public static final String SERIALIZED_NAME_CRON_SCHEDULE = "cron_schedule";
   @SerializedName(SERIALIZED_NAME_CRON_SCHEDULE)
   private String cronSchedule;
+
+  public static final String SERIALIZED_NAME_MINIMUM_KEY_COUNT = "minimum_key_count";
+  @SerializedName(SERIALIZED_NAME_MINIMUM_KEY_COUNT)
+  private Integer minimumKeyCount;
 
   public static final String SERIALIZED_NAME_TIME_ZONE = "time_zone";
   @SerializedName(SERIALIZED_NAME_TIME_ZONE)
@@ -351,6 +357,30 @@ public class AutomationsCreateParameters {
   }
 
 
+  public AutomationsCreateParameters minimumKeyCount(Integer minimumKeyCount) {
+    
+    this.minimumKeyCount = minimumKeyCount;
+    return this;
+  }
+
+   /**
+   * Only for &#x60;schedule&#x60; automations. A scheduled run that would add fewer keys than this to a job is skipped; its event has &#x60;skip_reason: below_minimum_key_count&#x60;. Between 1 and 500000. Defaults to 1. 
+   * minimum: 1
+   * maximum: 500000
+   * @return minimumKeyCount
+  **/
+  @javax.annotation.Nullable
+
+  public Integer getMinimumKeyCount() {
+    return minimumKeyCount;
+  }
+
+
+  public void setMinimumKeyCount(Integer minimumKeyCount) {
+    this.minimumKeyCount = minimumKeyCount;
+  }
+
+
   public AutomationsCreateParameters timeZone(String timeZone) {
     
     this.timeZone = timeZone;
@@ -454,6 +484,7 @@ public class AutomationsCreateParameters {
         Objects.equals(this.statusFilters, automationsCreateParameters.statusFilters) &&
         Objects.equals(this.tags, automationsCreateParameters.tags) &&
         Objects.equals(this.cronSchedule, automationsCreateParameters.cronSchedule) &&
+        Objects.equals(this.minimumKeyCount, automationsCreateParameters.minimumKeyCount) &&
         Objects.equals(this.timeZone, automationsCreateParameters.timeZone) &&
         Objects.equals(this.jobOwnerId, automationsCreateParameters.jobOwnerId) &&
         Objects.equals(this.includeOnlyUpdatedLocales, automationsCreateParameters.includeOnlyUpdatedLocales) &&
@@ -462,7 +493,7 @@ public class AutomationsCreateParameters {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, trigger, projectIds, jobTemplateId, statusFilters, tags, cronSchedule, timeZone, jobOwnerId, includeOnlyUpdatedLocales, includeBranches);
+    return Objects.hash(name, trigger, projectIds, jobTemplateId, statusFilters, tags, cronSchedule, minimumKeyCount, timeZone, jobOwnerId, includeOnlyUpdatedLocales, includeBranches);
   }
 
   @Override
@@ -476,6 +507,7 @@ public class AutomationsCreateParameters {
     sb.append("    statusFilters: ").append(toIndentedString(statusFilters)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    cronSchedule: ").append(toIndentedString(cronSchedule)).append("\n");
+    sb.append("    minimumKeyCount: ").append(toIndentedString(minimumKeyCount)).append("\n");
     sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("    jobOwnerId: ").append(toIndentedString(jobOwnerId)).append("\n");
     sb.append("    includeOnlyUpdatedLocales: ").append(toIndentedString(includeOnlyUpdatedLocales)).append("\n");

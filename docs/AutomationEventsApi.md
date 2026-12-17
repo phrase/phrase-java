@@ -5,7 +5,7 @@ All URIs are relative to *https://api.phrase.com/v2*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**accountAutomationEventsList**](AutomationEventsApi.md#accountAutomationEventsList) | **GET** /accounts/{account_id}/automation_events | List automation events for an account
-[**automationEventsList**](AutomationEventsApi.md#automationEventsList) | **GET** /accounts/{account_id}/automations/{automation_id}/events | List events for an automation
+[**automationEventsList**](AutomationEventsApi.md#automationEventsList) | **GET** /accounts/{account_id}/automations/{id}/events | List events for an automation
 
 
 <a name="accountAutomationEventsList"></a>
@@ -45,7 +45,7 @@ public class Example {
     String accountId = "accountId_example"; // String | Account ID
     String xPhraseAppOTP = "xPhraseAppOTP_example"; // String | Two-Factor-Authentication token (optional)
     Integer page = 1; // Integer | Page number
-    Integer perPage = 25; // Integer | Limit on the number of objects to be returned, between 1 and 100. 25 by default
+    Integer perPage = 10; // Integer | Limit on the number of objects to be returned, between 1 and 100. 10 by default
     String automationId = "automationId_example"; // String | Filter events to a single automation by its ID.
     String state = "success"; // String | Filter events by outcome state. Unrecognized values are ignored.
     String triggeredBy = "manual"; // String | Filter events by what triggered the automation run. Unrecognized values are ignored.
@@ -74,7 +74,7 @@ Name | Type | Description  | Notes
  **accountId** | **String**| Account ID |
  **xPhraseAppOTP** | **String**| Two-Factor-Authentication token (optional) | [optional]
  **page** | **Integer**| Page number | [optional]
- **perPage** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 25 by default | [optional]
+ **perPage** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 10 by default | [optional]
  **automationId** | **String**| Filter events to a single automation by its ID. | [optional]
  **state** | **String**| Filter events by outcome state. Unrecognized values are ignored. | [optional] [enum: success, failure, in_progress]
  **triggeredBy** | **String**| Filter events by what triggered the automation run. Unrecognized values are ignored. | [optional] [enum: manual, schedule, upload, upload_batch]
@@ -143,7 +143,7 @@ public class Example {
     String id = "id_example"; // String | ID
     String xPhraseAppOTP = "xPhraseAppOTP_example"; // String | Two-Factor-Authentication token (optional)
     Integer page = 1; // Integer | Page number
-    Integer perPage = 25; // Integer | Limit on the number of objects to be returned, between 1 and 100. 25 by default
+    Integer perPage = 10; // Integer | Limit on the number of objects to be returned, between 1 and 100. 10 by default
     String state = "success"; // String | Filter events by outcome state. Unrecognized values are ignored.
     String triggeredBy = "manual"; // String | Filter events by what triggered the automation run. Unrecognized values are ignored.
     String projectId = "projectId_example"; // String | Filter events by project ID. Accepts a single ID or a comma-separated list of IDs.
@@ -172,7 +172,7 @@ Name | Type | Description  | Notes
  **id** | **String**| ID |
  **xPhraseAppOTP** | **String**| Two-Factor-Authentication token (optional) | [optional]
  **page** | **Integer**| Page number | [optional]
- **perPage** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 25 by default | [optional]
+ **perPage** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 10 by default | [optional]
  **state** | **String**| Filter events by outcome state. Unrecognized values are ignored. | [optional] [enum: success, failure, in_progress]
  **triggeredBy** | **String**| Filter events by what triggered the automation run. Unrecognized values are ignored. | [optional] [enum: manual, schedule, upload, upload_batch]
  **projectId** | **String**| Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. | [optional]

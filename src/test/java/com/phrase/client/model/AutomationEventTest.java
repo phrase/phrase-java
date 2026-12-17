@@ -115,4 +115,12 @@ public class AutomationEventTest {
         // TODO: test details
     }
 
+    /**
+     * Test the property 'skipReason'
+     */
+    @Test
+    public void skipReasonTest() {
+        // TODO: test skipReason
+    }
+
 }

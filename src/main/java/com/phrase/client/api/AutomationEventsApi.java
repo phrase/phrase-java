@@ -58,7 +58,7 @@ public class AutomationEventsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param automationId Filter events to a single automation by its ID. (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -169,7 +169,7 @@ public class AutomationEventsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param automationId Filter events to a single automation by its ID. (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -200,7 +200,7 @@ public class AutomationEventsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param automationId Filter events to a single automation by its ID. (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -232,7 +232,7 @@ public class AutomationEventsApi {
      * @param accountId Account ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param automationId Filter events to a single automation by its ID. (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -266,7 +266,7 @@ public class AutomationEventsApi {
      * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param projectId Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -291,7 +291,7 @@ public class AutomationEventsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/accounts/{account_id}/automations/{automation_id}/events"
+        String localVarPath = "/accounts/{account_id}/automations/{id}/events"
             .replaceAll("\\{" + "account_id" + "\\}", localVarApiClient.escapeString(accountId.toString()))
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
@@ -380,7 +380,7 @@ public class AutomationEventsApi {
      * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param projectId Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -412,7 +412,7 @@ public class AutomationEventsApi {
      * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param projectId Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -445,7 +445,7 @@ public class AutomationEventsApi {
      * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param page Page number (optional)
-     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param perPage Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param triggeredBy Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param projectId Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)

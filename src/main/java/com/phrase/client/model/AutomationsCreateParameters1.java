@@ -41,7 +41,9 @@ public class AutomationsCreateParameters1 {
   public enum TriggerEnum {
     SCHEDULE("schedule"),
     
-    UPLOAD("upload");
+    UPLOAD("upload"),
+    
+    UPLOAD_BATCH("upload_batch");
 
     private String value;
 
@@ -87,7 +89,7 @@ public class AutomationsCreateParameters1 {
 
   public static final String SERIALIZED_NAME_PROJECT_IDS = "project_ids";
   @SerializedName(SERIALIZED_NAME_PROJECT_IDS)
-  private List<String> projectIds = new ArrayList<>();
+  private List<String> projectIds;
 
   public static final String SERIALIZED_NAME_JOB_TEMPLATE_ID = "job_template_id";
   @SerializedName(SERIALIZED_NAME_JOB_TEMPLATE_ID)
@@ -144,7 +146,7 @@ public class AutomationsCreateParameters1 {
 
   public static final String SERIALIZED_NAME_STATUS_FILTERS = "status_filters";
   @SerializedName(SERIALIZED_NAME_STATUS_FILTERS)
-  private List<StatusFiltersEnum> statusFilters = new ArrayList<>();
+  private List<StatusFiltersEnum> statusFilters;
 
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
@@ -153,6 +155,10 @@ public class AutomationsCreateParameters1 {
   public static final String SERIALIZED_NAME_CRON_SCHEDULE = "cron_schedule";
   @SerializedName(SERIALIZED_NAME_CRON_SCHEDULE)
   private String cronSchedule;
+
+  public static final String SERIALIZED_NAME_MINIMUM_KEY_COUNT = "minimum_key_count";
+  @SerializedName(SERIALIZED_NAME_MINIMUM_KEY_COUNT)
+  private Integer minimumKeyCount;
 
   public static final String SERIALIZED_NAME_TIME_ZONE = "time_zone";
   @SerializedName(SERIALIZED_NAME_TIME_ZONE)
@@ -183,7 +189,7 @@ public class AutomationsCreateParameters1 {
    * name of the automation
    * @return name
   **/
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
 
   public String getName() {
     return name;
@@ -205,7 +211,7 @@ public class AutomationsCreateParameters1 {
    * Get trigger
    * @return trigger
   **/
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
 
   public TriggerEnum getTrigger() {
     return trigger;
@@ -235,7 +241,7 @@ public class AutomationsCreateParameters1 {
    * List of project IDs to associate with the automation. Providing more than one project ID requires the &#x60;advanced_job_automation&#x60; plan feature; accounts without this feature receive a 422 response with error field &#x60;project_ids&#x60;. 
    * @return projectIds
   **/
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
 
   public List<String> getProjectIds() {
     return projectIds;
@@ -287,7 +293,7 @@ public class AutomationsCreateParameters1 {
    * translation key statuses used to filter keys that are added to jobs
    * @return statusFilters
   **/
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
 
   public List<StatusFiltersEnum> getStatusFilters() {
     return statusFilters;
@@ -348,6 +354,30 @@ public class AutomationsCreateParameters1 {
 
   public void setCronSchedule(String cronSchedule) {
     this.cronSchedule = cronSchedule;
+  }
+
+
+  public AutomationsCreateParameters1 minimumKeyCount(Integer minimumKeyCount) {
+    
+    this.minimumKeyCount = minimumKeyCount;
+    return this;
+  }
+
+   /**
+   * Only for &#x60;schedule&#x60; automations. A scheduled run that would add fewer keys than this to a job is skipped; its event has &#x60;skip_reason: below_minimum_key_count&#x60;. Between 1 and 500000. Defaults to 1. 
+   * minimum: 1
+   * maximum: 500000
+   * @return minimumKeyCount
+  **/
+  @javax.annotation.Nullable
+
+  public Integer getMinimumKeyCount() {
+    return minimumKeyCount;
+  }
+
+
+  public void setMinimumKeyCount(Integer minimumKeyCount) {
+    this.minimumKeyCount = minimumKeyCount;
   }
 
 
@@ -454,6 +484,7 @@ public class AutomationsCreateParameters1 {
         Objects.equals(this.statusFilters, automationsCreateParameters1.statusFilters) &&
         Objects.equals(this.tags, automationsCreateParameters1.tags) &&
         Objects.equals(this.cronSchedule, automationsCreateParameters1.cronSchedule) &&
+        Objects.equals(this.minimumKeyCount, automationsCreateParameters1.minimumKeyCount) &&
         Objects.equals(this.timeZone, automationsCreateParameters1.timeZone) &&
         Objects.equals(this.jobOwnerId, automationsCreateParameters1.jobOwnerId) &&
         Objects.equals(this.includeOnlyUpdatedLocales, automationsCreateParameters1.includeOnlyUpdatedLocales) &&
@@ -462,7 +493,7 @@ public class AutomationsCreateParameters1 {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, trigger, projectIds, jobTemplateId, statusFilters, tags, cronSchedule, timeZone, jobOwnerId, includeOnlyUpdatedLocales, includeBranches);
+    return Objects.hash(name, trigger, projectIds, jobTemplateId, statusFilters, tags, cronSchedule, minimumKeyCount, timeZone, jobOwnerId, includeOnlyUpdatedLocales, includeBranches);
   }
 
   @Override
@@ -476,6 +507,7 @@ public class AutomationsCreateParameters1 {
     sb.append("    statusFilters: ").append(toIndentedString(statusFilters)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    cronSchedule: ").append(toIndentedString(cronSchedule)).append("\n");
+    sb.append("    minimumKeyCount: ").append(toIndentedString(minimumKeyCount)).append("\n");
     sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("    jobOwnerId: ").append(toIndentedString(jobOwnerId)).append("\n");
     sb.append("    includeOnlyUpdatedLocales: ").append(toIndentedString(includeOnlyUpdatedLocales)).append("\n");

@@ -97,6 +97,14 @@ public class AutomationsCreateParametersTest {
     }
 
     /**
+     * Test the property 'minimumKeyCount'
+     */
+    @Test
+    public void minimumKeyCountTest() {
+        // TODO: test minimumKeyCount
+    }
+
+    /**
      * Test the property 'timeZone'
      */
     @Test

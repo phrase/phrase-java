@@ -4,13 +4,13 @@ All URIs are relative to *https://api.phrase.com/v2*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**automationActivate**](AutomationsApi.md#automationActivate) | **POST** /accounts/{account_id}/automations/{automation_id}/activate | Activate an automation
+[**automationActivate**](AutomationsApi.md#automationActivate) | **POST** /accounts/{account_id}/automations/{id}/activate | Activate an automation
 [**automationCreate**](AutomationsApi.md#automationCreate) | **POST** /accounts/{account_id}/automations | Create an automation
-[**automationDeactivate**](AutomationsApi.md#automationDeactivate) | **POST** /accounts/{account_id}/automations/{automation_id}/deactivate | Deactivate an automation
-[**automationDelete**](AutomationsApi.md#automationDelete) | **DELETE** /accounts/{account_id}/automations/{automation_id} | Destroy automation
-[**automationShow**](AutomationsApi.md#automationShow) | **GET** /accounts/{account_id}/automations/{automation_id} | Get a single automation
-[**automationTrigger**](AutomationsApi.md#automationTrigger) | **POST** /accounts/{account_id}/automations/{automation_id}/trigger | Trigger an automation
-[**automationUpdate**](AutomationsApi.md#automationUpdate) | **PATCH** /accounts/{account_id}/automations/{automation_id} | Update an automation
+[**automationDeactivate**](AutomationsApi.md#automationDeactivate) | **POST** /accounts/{account_id}/automations/{id}/deactivate | Deactivate an automation
+[**automationDelete**](AutomationsApi.md#automationDelete) | **DELETE** /accounts/{account_id}/automations/{id} | Destroy automation
+[**automationShow**](AutomationsApi.md#automationShow) | **GET** /accounts/{account_id}/automations/{id} | Get a single automation
+[**automationTrigger**](AutomationsApi.md#automationTrigger) | **POST** /accounts/{account_id}/automations/{id}/trigger | Trigger an automation
+[**automationUpdate**](AutomationsApi.md#automationUpdate) | **PATCH** /accounts/{account_id}/automations/{id} | Update an automation
 [**automationsList**](AutomationsApi.md#automationsList) | **GET** /accounts/{account_id}/automations | List automations
 
 
@@ -630,7 +630,7 @@ public class Example {
     String accountId = "accountId_example"; // String | Account ID
     String xPhraseAppOTP = "xPhraseAppOTP_example"; // String | Two-Factor-Authentication token (optional)
     Integer page = 1; // Integer | Page number
-    Integer perPage = 25; // Integer | Limit on the number of objects to be returned, between 1 and 100. 25 by default
+    Integer perPage = 10; // Integer | Limit on the number of objects to be returned, between 1 and 100. 10 by default
     try {
       List<Automation> result = apiInstance.automationsList(accountId, xPhraseAppOTP, page, perPage);
       System.out.println(result);
@@ -652,7 +652,7 @@ Name | Type | Description  | Notes
  **accountId** | **String**| Account ID |
  **xPhraseAppOTP** | **String**| Two-Factor-Authentication token (optional) | [optional]
  **page** | **Integer**| Page number | [optional]
- **perPage** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 25 by default | [optional]
+ **perPage** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 10 by default | [optional]
 
 ### Return type
 

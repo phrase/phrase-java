@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **jobIds** | **List&lt;String&gt;** | Identifiers of the jobs created during this automation run. |  [optional]
 **project** | [**AutomationEventProject**](AutomationEventProject.md) |  |  [optional]
 **details** | **String** | Error message describing the failure when state is &#x60;failure&#x60;; null otherwise. |  [optional]
+**skipReason** | [**SkipReasonEnum**](#SkipReasonEnum) | Why a successful run created no job on purpose; null otherwise. |  [optional]
 
 
 
@@ -36,6 +37,14 @@ MANUAL | &quot;manual&quot;
 SCHEDULE | &quot;schedule&quot;
 UPLOAD | &quot;upload&quot;
 UPLOAD_BATCH | &quot;upload_batch&quot;
+
+
+
+## Enum: SkipReasonEnum
+
+Name | Value
+---- | -----
+BELOW_MINIMUM_KEY_COUNT | &quot;below_minimum_key_count&quot;
 
 
 

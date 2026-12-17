@@ -18,7 +18,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.phrase.client.model.Account;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -101,7 +100,9 @@ public class Automation {
   public enum TriggerEnum {
     SCHEDULE("schedule"),
     
-    UPLOAD("upload");
+    UPLOAD("upload"),
+    
+    UPLOAD_BATCH("upload_batch");
 
     private String value;
 
@@ -234,9 +235,9 @@ public class Automation {
   @SerializedName(SERIALIZED_NAME_TIME_ZONE)
   private String timeZone;
 
-  public static final String SERIALIZED_NAME_ACCOUNT = "account";
-  @SerializedName(SERIALIZED_NAME_ACCOUNT)
-  private Account account;
+  public static final String SERIALIZED_NAME_MINIMUM_KEY_COUNT = "minimum_key_count";
+  @SerializedName(SERIALIZED_NAME_MINIMUM_KEY_COUNT)
+  private Integer minimumKeyCount;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -581,25 +582,25 @@ public class Automation {
   }
 
 
-  public Automation account(Account account) {
+  public Automation minimumKeyCount(Integer minimumKeyCount) {
     
-    this.account = account;
+    this.minimumKeyCount = minimumKeyCount;
     return this;
   }
 
    /**
-   * Get account
-   * @return account
+   * Minimum number of keys a scheduled run needs to create a job. Only set for &#x60;schedule&#x60; automations.
+   * @return minimumKeyCount
   **/
   @javax.annotation.Nullable
 
-  public Account getAccount() {
-    return account;
+  public Integer getMinimumKeyCount() {
+    return minimumKeyCount;
   }
 
 
-  public void setAccount(Account account) {
-    this.account = account;
+  public void setMinimumKeyCount(Integer minimumKeyCount) {
+    this.minimumKeyCount = minimumKeyCount;
   }
 
 
@@ -669,7 +670,7 @@ public class Automation {
         Objects.equals(this.tags, automation.tags) &&
         Objects.equals(this.cronSchedule, automation.cronSchedule) &&
         Objects.equals(this.timeZone, automation.timeZone) &&
-        Objects.equals(this.account, automation.account) &&
+        Objects.equals(this.minimumKeyCount, automation.minimumKeyCount) &&
         Objects.equals(this.createdAt, automation.createdAt) &&
         Objects.equals(this.updatedAt, automation.updatedAt);
   }
@@ -680,7 +681,7 @@ public class Automation {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, status, trigger, statusFilters, projectId, projectIds, jobTemplateId, jobOwnerId, includeOnlyUpdatedLocales, includeBranches, tags, cronSchedule, timeZone, account, createdAt, updatedAt);
+    return Objects.hash(id, name, status, trigger, statusFilters, projectId, projectIds, jobTemplateId, jobOwnerId, includeOnlyUpdatedLocales, includeBranches, tags, cronSchedule, timeZone, minimumKeyCount, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -708,7 +709,7 @@ public class Automation {
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    cronSchedule: ").append(toIndentedString(cronSchedule)).append("\n");
     sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
-    sb.append("    account: ").append(toIndentedString(account)).append("\n");
+    sb.append("    minimumKeyCount: ").append(toIndentedString(minimumKeyCount)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("}");

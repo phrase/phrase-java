@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **tags** | **List&lt;String&gt;** |  |  [optional]
 **cronSchedule** | **String** |  |  [optional]
 **timeZone** | **String** |  |  [optional]
-**account** | [**Account**](Account.md) |  |  [optional]
+**minimumKeyCount** | **Integer** | Minimum number of keys a scheduled run needs to create a job. Only set for &#x60;schedule&#x60; automations. |  [optional]
 **createdAt** | [**OffsetDateTime**](OffsetDateTime.md) |  |  [optional]
 **updatedAt** | [**OffsetDateTime**](OffsetDateTime.md) |  |  [optional]
 
@@ -42,6 +42,7 @@ Name | Value
 ---- | -----
 SCHEDULE | &quot;schedule&quot;
 UPLOAD | &quot;upload&quot;
+UPLOAD_BATCH | &quot;upload_batch&quot;
 
 
 
