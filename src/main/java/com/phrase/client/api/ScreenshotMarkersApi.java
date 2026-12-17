@@ -222,6 +222,7 @@ public class ScreenshotMarkersApi {
      * Build call for screenshotMarkerDelete
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
      * @param _callback Callback for upload/download progress
@@ -239,13 +240,14 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call screenshotMarkerDeleteCall(String projectId, String screenshotId, String xPhraseAppOTP, String branch, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call screenshotMarkerDeleteCall(String projectId, String screenshotId, String id, String xPhraseAppOTP, String branch, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/projects/{project_id}/screenshots/{screenshot_id}/markers"
+        String localVarPath = "/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}"
             .replaceAll("\\{" + "project_id" + "\\}", localVarApiClient.escapeString(projectId.toString()))
-            .replaceAll("\\{" + "screenshot_id" + "\\}", localVarApiClient.escapeString(screenshotId.toString()));
+            .replaceAll("\\{" + "screenshot_id" + "\\}", localVarApiClient.escapeString(screenshotId.toString()))
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -279,7 +281,7 @@ public class ScreenshotMarkersApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call screenshotMarkerDeleteValidateBeforeCall(String projectId, String screenshotId, String xPhraseAppOTP, String branch, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call screenshotMarkerDeleteValidateBeforeCall(String projectId, String screenshotId, String id, String xPhraseAppOTP, String branch, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'projectId' is set
         if (projectId == null) {
@@ -291,8 +293,13 @@ public class ScreenshotMarkersApi {
             throw new ApiException("Missing the required parameter 'screenshotId' when calling screenshotMarkerDelete(Async)");
         }
         
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling screenshotMarkerDelete(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = screenshotMarkerDeleteCall(projectId, screenshotId, xPhraseAppOTP, branch, _callback);
+        okhttp3.Call localVarCall = screenshotMarkerDeleteCall(projectId, screenshotId, id, xPhraseAppOTP, branch, _callback);
         return localVarCall;
 
     }
@@ -302,6 +309,7 @@ public class ScreenshotMarkersApi {
      * Delete an existing screenshot marker.
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -317,8 +325,8 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public void screenshotMarkerDelete(String projectId, String screenshotId, String xPhraseAppOTP, String branch) throws ApiException {
-        screenshotMarkerDeleteWithHttpInfo(projectId, screenshotId, xPhraseAppOTP, branch);
+    public void screenshotMarkerDelete(String projectId, String screenshotId, String id, String xPhraseAppOTP, String branch) throws ApiException {
+        screenshotMarkerDeleteWithHttpInfo(projectId, screenshotId, id, xPhraseAppOTP, branch);
     }
 
     /**
@@ -326,6 +334,7 @@ public class ScreenshotMarkersApi {
      * Delete an existing screenshot marker.
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
      * @return ApiResponse&lt;Void&gt;
@@ -342,8 +351,8 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Void> screenshotMarkerDeleteWithHttpInfo(String projectId, String screenshotId, String xPhraseAppOTP, String branch) throws ApiException {
-        okhttp3.Call localVarCall = screenshotMarkerDeleteValidateBeforeCall(projectId, screenshotId, xPhraseAppOTP, branch, null);
+    public ApiResponse<Void> screenshotMarkerDeleteWithHttpInfo(String projectId, String screenshotId, String id, String xPhraseAppOTP, String branch) throws ApiException {
+        okhttp3.Call localVarCall = screenshotMarkerDeleteValidateBeforeCall(projectId, screenshotId, id, xPhraseAppOTP, branch, null);
         return localVarApiClient.execute(localVarCall);
     }
 
@@ -352,6 +361,7 @@ public class ScreenshotMarkersApi {
      * Delete an existing screenshot marker.
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param branch specify the branch to use (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -369,9 +379,9 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call screenshotMarkerDeleteAsync(String projectId, String screenshotId, String xPhraseAppOTP, String branch, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call screenshotMarkerDeleteAsync(String projectId, String screenshotId, String id, String xPhraseAppOTP, String branch, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = screenshotMarkerDeleteValidateBeforeCall(projectId, screenshotId, xPhraseAppOTP, branch, _callback);
+        okhttp3.Call localVarCall = screenshotMarkerDeleteValidateBeforeCall(projectId, screenshotId, id, xPhraseAppOTP, branch, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
@@ -546,6 +556,7 @@ public class ScreenshotMarkersApi {
      * Build call for screenshotMarkerUpdate
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param screenshotMarkerUpdateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param _callback Callback for upload/download progress
@@ -563,13 +574,14 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call screenshotMarkerUpdateCall(String projectId, String screenshotId, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call screenshotMarkerUpdateCall(String projectId, String screenshotId, String id, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = screenshotMarkerUpdateParameters;
 
         // create path and map variables
-        String localVarPath = "/projects/{project_id}/screenshots/{screenshot_id}/markers"
+        String localVarPath = "/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}"
             .replaceAll("\\{" + "project_id" + "\\}", localVarApiClient.escapeString(projectId.toString()))
-            .replaceAll("\\{" + "screenshot_id" + "\\}", localVarApiClient.escapeString(screenshotId.toString()));
+            .replaceAll("\\{" + "screenshot_id" + "\\}", localVarApiClient.escapeString(screenshotId.toString()))
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -599,7 +611,7 @@ public class ScreenshotMarkersApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call screenshotMarkerUpdateValidateBeforeCall(String projectId, String screenshotId, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call screenshotMarkerUpdateValidateBeforeCall(String projectId, String screenshotId, String id, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'projectId' is set
         if (projectId == null) {
@@ -611,13 +623,18 @@ public class ScreenshotMarkersApi {
             throw new ApiException("Missing the required parameter 'screenshotId' when calling screenshotMarkerUpdate(Async)");
         }
         
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling screenshotMarkerUpdate(Async)");
+        }
+        
         // verify the required parameter 'screenshotMarkerUpdateParameters' is set
         if (screenshotMarkerUpdateParameters == null) {
             throw new ApiException("Missing the required parameter 'screenshotMarkerUpdateParameters' when calling screenshotMarkerUpdate(Async)");
         }
         
 
-        okhttp3.Call localVarCall = screenshotMarkerUpdateCall(projectId, screenshotId, screenshotMarkerUpdateParameters, xPhraseAppOTP, _callback);
+        okhttp3.Call localVarCall = screenshotMarkerUpdateCall(projectId, screenshotId, id, screenshotMarkerUpdateParameters, xPhraseAppOTP, _callback);
         return localVarCall;
 
     }
@@ -627,6 +644,7 @@ public class ScreenshotMarkersApi {
      * Update an existing screenshot marker.
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param screenshotMarkerUpdateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @return ScreenshotMarker
@@ -643,8 +661,8 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public ScreenshotMarker screenshotMarkerUpdate(String projectId, String screenshotId, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP) throws ApiException {
-        ApiResponse<ScreenshotMarker> localVarResp = screenshotMarkerUpdateWithHttpInfo(projectId, screenshotId, screenshotMarkerUpdateParameters, xPhraseAppOTP);
+    public ScreenshotMarker screenshotMarkerUpdate(String projectId, String screenshotId, String id, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP) throws ApiException {
+        ApiResponse<ScreenshotMarker> localVarResp = screenshotMarkerUpdateWithHttpInfo(projectId, screenshotId, id, screenshotMarkerUpdateParameters, xPhraseAppOTP);
         return localVarResp.getData();
     }
 
@@ -653,6 +671,7 @@ public class ScreenshotMarkersApi {
      * Update an existing screenshot marker.
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param screenshotMarkerUpdateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @return ApiResponse&lt;ScreenshotMarker&gt;
@@ -669,8 +688,8 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public ApiResponse<ScreenshotMarker> screenshotMarkerUpdateWithHttpInfo(String projectId, String screenshotId, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP) throws ApiException {
-        okhttp3.Call localVarCall = screenshotMarkerUpdateValidateBeforeCall(projectId, screenshotId, screenshotMarkerUpdateParameters, xPhraseAppOTP, null);
+    public ApiResponse<ScreenshotMarker> screenshotMarkerUpdateWithHttpInfo(String projectId, String screenshotId, String id, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP) throws ApiException {
+        okhttp3.Call localVarCall = screenshotMarkerUpdateValidateBeforeCall(projectId, screenshotId, id, screenshotMarkerUpdateParameters, xPhraseAppOTP, null);
         Type localVarReturnType = new TypeToken<ScreenshotMarker>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -680,6 +699,7 @@ public class ScreenshotMarkersApi {
      * Update an existing screenshot marker.
      * @param projectId Project ID (required)
      * @param screenshotId Screenshot ID (required)
+     * @param id ID (required)
      * @param screenshotMarkerUpdateParameters  (required)
      * @param xPhraseAppOTP Two-Factor-Authentication token (optional) (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -697,9 +717,9 @@ public class ScreenshotMarkersApi {
         <tr><td> 429 </td><td> Too many requests. The rate limit has been exceeded. Wait until the time indicated by the &#x60;X-Rate-Limit-Reset&#x60; response header before retrying. </td><td>  * X-Rate-Limit-Reason -  <br>  * X-Rate-Limit-Limit -  <br>  * X-Rate-Limit-Remaining -  <br>  * X-Rate-Limit-Reset -  <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call screenshotMarkerUpdateAsync(String projectId, String screenshotId, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP, final ApiCallback<ScreenshotMarker> _callback) throws ApiException {
+    public okhttp3.Call screenshotMarkerUpdateAsync(String projectId, String screenshotId, String id, ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters, String xPhraseAppOTP, final ApiCallback<ScreenshotMarker> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = screenshotMarkerUpdateValidateBeforeCall(projectId, screenshotId, screenshotMarkerUpdateParameters, xPhraseAppOTP, _callback);
+        okhttp3.Call localVarCall = screenshotMarkerUpdateValidateBeforeCall(projectId, screenshotId, id, screenshotMarkerUpdateParameters, xPhraseAppOTP, _callback);
         Type localVarReturnType = new TypeToken<ScreenshotMarker>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -5,9 +5,9 @@ All URIs are relative to *https://api.phrase.com/v2*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**screenshotMarkerCreate**](ScreenshotMarkersApi.md#screenshotMarkerCreate) | **POST** /projects/{project_id}/screenshots/{screenshot_id}/markers | Create a screenshot marker
-[**screenshotMarkerDelete**](ScreenshotMarkersApi.md#screenshotMarkerDelete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers | Delete a screenshot marker
+[**screenshotMarkerDelete**](ScreenshotMarkersApi.md#screenshotMarkerDelete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Delete a screenshot marker
 [**screenshotMarkerShow**](ScreenshotMarkersApi.md#screenshotMarkerShow) | **GET** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Get a single screenshot marker
-[**screenshotMarkerUpdate**](ScreenshotMarkersApi.md#screenshotMarkerUpdate) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers | Update a screenshot marker
+[**screenshotMarkerUpdate**](ScreenshotMarkersApi.md#screenshotMarkerUpdate) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Update a screenshot marker
 [**screenshotMarkersList**](ScreenshotMarkersApi.md#screenshotMarkersList) | **GET** /projects/{project_id}/screenshots/{id}/markers | List screenshot markers
 
 
@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 
 <a name="screenshotMarkerDelete"></a>
 # **screenshotMarkerDelete**
-> screenshotMarkerDelete(projectId, screenshotId, xPhraseAppOTP, branch)
+> screenshotMarkerDelete(projectId, screenshotId, id, xPhraseAppOTP, branch)
 
 Delete a screenshot marker
 
@@ -132,10 +132,11 @@ public class Example {
     ScreenshotMarkersApi apiInstance = new ScreenshotMarkersApi(defaultClient);
     String projectId = "projectId_example"; // String | Project ID
     String screenshotId = "screenshotId_example"; // String | Screenshot ID
+    String id = "id_example"; // String | ID
     String xPhraseAppOTP = "xPhraseAppOTP_example"; // String | Two-Factor-Authentication token (optional)
     String branch = "my-feature-branch"; // String | specify the branch to use
     try {
-      apiInstance.screenshotMarkerDelete(projectId, screenshotId, xPhraseAppOTP, branch);
+      apiInstance.screenshotMarkerDelete(projectId, screenshotId, id, xPhraseAppOTP, branch);
     } catch (ApiException e) {
       System.err.println("Exception when calling ScreenshotMarkersApi#screenshotMarkerDelete");
       System.err.println("Status code: " + e.getCode());
@@ -153,6 +154,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **projectId** | **String**| Project ID |
  **screenshotId** | **String**| Screenshot ID |
+ **id** | **String**| ID |
  **xPhraseAppOTP** | **String**| Two-Factor-Authentication token (optional) | [optional]
  **branch** | **String**| specify the branch to use | [optional]
 
@@ -268,7 +270,7 @@ Name | Type | Description  | Notes
 
 <a name="screenshotMarkerUpdate"></a>
 # **screenshotMarkerUpdate**
-> ScreenshotMarker screenshotMarkerUpdate(projectId, screenshotId, screenshotMarkerUpdateParameters, xPhraseAppOTP)
+> ScreenshotMarker screenshotMarkerUpdate(projectId, screenshotId, id, screenshotMarkerUpdateParameters, xPhraseAppOTP)
 
 Update a screenshot marker
 
@@ -302,10 +304,11 @@ public class Example {
     ScreenshotMarkersApi apiInstance = new ScreenshotMarkersApi(defaultClient);
     String projectId = "projectId_example"; // String | Project ID
     String screenshotId = "screenshotId_example"; // String | Screenshot ID
+    String id = "id_example"; // String | ID
     ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters = new ScreenshotMarkerUpdateParameters(); // ScreenshotMarkerUpdateParameters | 
     String xPhraseAppOTP = "xPhraseAppOTP_example"; // String | Two-Factor-Authentication token (optional)
     try {
-      ScreenshotMarker result = apiInstance.screenshotMarkerUpdate(projectId, screenshotId, screenshotMarkerUpdateParameters, xPhraseAppOTP);
+      ScreenshotMarker result = apiInstance.screenshotMarkerUpdate(projectId, screenshotId, id, screenshotMarkerUpdateParameters, xPhraseAppOTP);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ScreenshotMarkersApi#screenshotMarkerUpdate");
@@ -324,6 +327,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **projectId** | **String**| Project ID |
  **screenshotId** | **String**| Screenshot ID |
+ **id** | **String**| ID |
  **screenshotMarkerUpdateParameters** | [**ScreenshotMarkerUpdateParameters**](ScreenshotMarkerUpdateParameters.md)|  |
  **xPhraseAppOTP** | **String**| Two-Factor-Authentication token (optional) | [optional]
 

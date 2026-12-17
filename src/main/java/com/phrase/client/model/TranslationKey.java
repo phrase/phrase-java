@@ -57,6 +57,10 @@ public class TranslationKey {
   @SerializedName(SERIALIZED_NAME_USE_ORDINAL_RULES)
   private Boolean useOrdinalRules;
 
+  public static final String SERIALIZED_NAME_MAX_CHARACTERS_ALLOWED = "max_characters_allowed";
+  @SerializedName(SERIALIZED_NAME_MAX_CHARACTERS_ALLOWED)
+  private Integer maxCharactersAllowed;
+
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
   private List<String> tags;
@@ -212,6 +216,28 @@ public class TranslationKey {
   }
 
 
+  public TranslationKey maxCharactersAllowed(Integer maxCharactersAllowed) {
+    
+    this.maxCharactersAllowed = maxCharactersAllowed;
+    return this;
+  }
+
+   /**
+   * Max. number of characters translations for this key can have.
+   * @return maxCharactersAllowed
+  **/
+  @javax.annotation.Nullable
+
+  public Integer getMaxCharactersAllowed() {
+    return maxCharactersAllowed;
+  }
+
+
+  public void setMaxCharactersAllowed(Integer maxCharactersAllowed) {
+    this.maxCharactersAllowed = maxCharactersAllowed;
+  }
+
+
   public TranslationKey tags(List<String> tags) {
     
     this.tags = tags;
@@ -344,6 +370,7 @@ public class TranslationKey {
         Objects.equals(this.nameHash, translationKey.nameHash) &&
         Objects.equals(this.plural, translationKey.plural) &&
         Objects.equals(this.useOrdinalRules, translationKey.useOrdinalRules) &&
+        Objects.equals(this.maxCharactersAllowed, translationKey.maxCharactersAllowed) &&
         Objects.equals(this.tags, translationKey.tags) &&
         Objects.equals(this.dataType, translationKey.dataType) &&
         Objects.equals(this.createdAt, translationKey.createdAt) &&
@@ -357,7 +384,7 @@ public class TranslationKey {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, nameHash, plural, useOrdinalRules, tags, dataType, createdAt, updatedAt, linkedKey);
+    return Objects.hash(id, name, description, nameHash, plural, useOrdinalRules, maxCharactersAllowed, tags, dataType, createdAt, updatedAt, linkedKey);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -377,6 +404,7 @@ public class TranslationKey {
     sb.append("    nameHash: ").append(toIndentedString(nameHash)).append("\n");
     sb.append("    plural: ").append(toIndentedString(plural)).append("\n");
     sb.append("    useOrdinalRules: ").append(toIndentedString(useOrdinalRules)).append("\n");
+    sb.append("    maxCharactersAllowed: ").append(toIndentedString(maxCharactersAllowed)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    dataType: ").append(toIndentedString(dataType)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

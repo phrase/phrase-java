@@ -60,6 +60,10 @@ public class TranslationKeyDetails {
   @SerializedName(SERIALIZED_NAME_USE_ORDINAL_RULES)
   private Boolean useOrdinalRules;
 
+  public static final String SERIALIZED_NAME_MAX_CHARACTERS_ALLOWED = "max_characters_allowed";
+  @SerializedName(SERIALIZED_NAME_MAX_CHARACTERS_ALLOWED)
+  private Integer maxCharactersAllowed;
+
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
   private List<String> tags;
@@ -87,10 +91,6 @@ public class TranslationKeyDetails {
   public static final String SERIALIZED_NAME_COMMENTS_COUNT = "comments_count";
   @SerializedName(SERIALIZED_NAME_COMMENTS_COUNT)
   private Integer commentsCount;
-
-  public static final String SERIALIZED_NAME_MAX_CHARACTERS_ALLOWED = "max_characters_allowed";
-  @SerializedName(SERIALIZED_NAME_MAX_CHARACTERS_ALLOWED)
-  private Integer maxCharactersAllowed;
 
   public static final String SERIALIZED_NAME_SCREENSHOT_URL = "screenshot_url";
   @SerializedName(SERIALIZED_NAME_SCREENSHOT_URL)
@@ -255,6 +255,28 @@ public class TranslationKeyDetails {
   }
 
 
+  public TranslationKeyDetails maxCharactersAllowed(Integer maxCharactersAllowed) {
+    
+    this.maxCharactersAllowed = maxCharactersAllowed;
+    return this;
+  }
+
+   /**
+   * Max. number of characters translations for this key can have.
+   * @return maxCharactersAllowed
+  **/
+  @javax.annotation.Nullable
+
+  public Integer getMaxCharactersAllowed() {
+    return maxCharactersAllowed;
+  }
+
+
+  public void setMaxCharactersAllowed(Integer maxCharactersAllowed) {
+    this.maxCharactersAllowed = maxCharactersAllowed;
+  }
+
+
   public TranslationKeyDetails tags(List<String> tags) {
     
     this.tags = tags;
@@ -414,28 +436,6 @@ public class TranslationKeyDetails {
 
   public void setCommentsCount(Integer commentsCount) {
     this.commentsCount = commentsCount;
-  }
-
-
-  public TranslationKeyDetails maxCharactersAllowed(Integer maxCharactersAllowed) {
-    
-    this.maxCharactersAllowed = maxCharactersAllowed;
-    return this;
-  }
-
-   /**
-   * Get maxCharactersAllowed
-   * @return maxCharactersAllowed
-  **/
-  @javax.annotation.Nullable
-
-  public Integer getMaxCharactersAllowed() {
-    return maxCharactersAllowed;
-  }
-
-
-  public void setMaxCharactersAllowed(Integer maxCharactersAllowed) {
-    this.maxCharactersAllowed = maxCharactersAllowed;
   }
 
 
@@ -615,6 +615,7 @@ public class TranslationKeyDetails {
         Objects.equals(this.nameHash, translationKeyDetails.nameHash) &&
         Objects.equals(this.plural, translationKeyDetails.plural) &&
         Objects.equals(this.useOrdinalRules, translationKeyDetails.useOrdinalRules) &&
+        Objects.equals(this.maxCharactersAllowed, translationKeyDetails.maxCharactersAllowed) &&
         Objects.equals(this.tags, translationKeyDetails.tags) &&
         Objects.equals(this.dataType, translationKeyDetails.dataType) &&
         Objects.equals(this.createdAt, translationKeyDetails.createdAt) &&
@@ -622,7 +623,6 @@ public class TranslationKeyDetails {
         Objects.equals(this.linkedKey, translationKeyDetails.linkedKey) &&
         Objects.equals(this.namePlural, translationKeyDetails.namePlural) &&
         Objects.equals(this.commentsCount, translationKeyDetails.commentsCount) &&
-        Objects.equals(this.maxCharactersAllowed, translationKeyDetails.maxCharactersAllowed) &&
         Objects.equals(this.screenshotUrl, translationKeyDetails.screenshotUrl) &&
         Objects.equals(this.unformatted, translationKeyDetails.unformatted) &&
         Objects.equals(this.xmlSpacePreserve, translationKeyDetails.xmlSpacePreserve) &&
@@ -638,7 +638,7 @@ public class TranslationKeyDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, nameHash, plural, useOrdinalRules, tags, dataType, createdAt, updatedAt, linkedKey, namePlural, commentsCount, maxCharactersAllowed, screenshotUrl, unformatted, xmlSpacePreserve, originalFile, formatValueType, creator, customMetadata);
+    return Objects.hash(id, name, description, nameHash, plural, useOrdinalRules, maxCharactersAllowed, tags, dataType, createdAt, updatedAt, linkedKey, namePlural, commentsCount, screenshotUrl, unformatted, xmlSpacePreserve, originalFile, formatValueType, creator, customMetadata);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -658,6 +658,7 @@ public class TranslationKeyDetails {
     sb.append("    nameHash: ").append(toIndentedString(nameHash)).append("\n");
     sb.append("    plural: ").append(toIndentedString(plural)).append("\n");
     sb.append("    useOrdinalRules: ").append(toIndentedString(useOrdinalRules)).append("\n");
+    sb.append("    maxCharactersAllowed: ").append(toIndentedString(maxCharactersAllowed)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    dataType: ").append(toIndentedString(dataType)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -665,7 +666,6 @@ public class TranslationKeyDetails {
     sb.append("    linkedKey: ").append(toIndentedString(linkedKey)).append("\n");
     sb.append("    namePlural: ").append(toIndentedString(namePlural)).append("\n");
     sb.append("    commentsCount: ").append(toIndentedString(commentsCount)).append("\n");
-    sb.append("    maxCharactersAllowed: ").append(toIndentedString(maxCharactersAllowed)).append("\n");
     sb.append("    screenshotUrl: ").append(toIndentedString(screenshotUrl)).append("\n");
     sb.append("    unformatted: ").append(toIndentedString(unformatted)).append("\n");
     sb.append("    xmlSpacePreserve: ").append(toIndentedString(xmlSpacePreserve)).append("\n");

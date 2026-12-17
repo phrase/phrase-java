@@ -65,9 +65,10 @@ public class ScreenshotMarkersApiTest {
     public void screenshotMarkerDeleteTest() throws ApiException {
         String projectId = null;
         String screenshotId = null;
+        String id = null;
         String xPhraseAppOTP = null;
         String branch = null;
-        api.screenshotMarkerDelete(projectId, screenshotId, xPhraseAppOTP, branch);
+        api.screenshotMarkerDelete(projectId, screenshotId, id, xPhraseAppOTP, branch);
 
         // TODO: test validations
     }
@@ -104,9 +105,10 @@ public class ScreenshotMarkersApiTest {
     public void screenshotMarkerUpdateTest() throws ApiException {
         String projectId = null;
         String screenshotId = null;
+        String id = null;
         ScreenshotMarkerUpdateParameters screenshotMarkerUpdateParameters = null;
         String xPhraseAppOTP = null;
-        ScreenshotMarker response = api.screenshotMarkerUpdate(projectId, screenshotId, screenshotMarkerUpdateParameters, xPhraseAppOTP);
+        ScreenshotMarker response = api.screenshotMarkerUpdate(projectId, screenshotId, id, screenshotMarkerUpdateParameters, xPhraseAppOTP);
 
         // TODO: test validations
     }

@@ -95,6 +95,14 @@ public class TranslationKeyDetailsTest {
     }
 
     /**
+     * Test the property 'maxCharactersAllowed'
+     */
+    @Test
+    public void maxCharactersAllowedTest() {
+        // TODO: test maxCharactersAllowed
+    }
+
+    /**
      * Test the property 'tags'
      */
     @Test
@@ -148,14 +156,6 @@ public class TranslationKeyDetailsTest {
     @Test
     public void commentsCountTest() {
         // TODO: test commentsCount
-    }
-
-    /**
-     * Test the property 'maxCharactersAllowed'
-     */
-    @Test
-    public void maxCharactersAllowedTest() {
-        // TODO: test maxCharactersAllowed
     }
 
     /**
