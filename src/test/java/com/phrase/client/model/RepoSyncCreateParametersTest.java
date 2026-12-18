@@ -115,6 +115,14 @@ public class RepoSyncCreateParametersTest {
     }
 
     /**
+     * Test the property 'gitAccessToken'
+     */
+    @Test
+    public void gitAccessTokenTest() {
+        // TODO: test gitAccessToken
+    }
+
+    /**
      * Test the property 'customApiEndpoint'
      */
     @Test

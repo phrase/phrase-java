@@ -66,6 +66,14 @@ public class RepoSyncUpdateParametersTest {
     }
 
     /**
+     * Test the property 'gitAccessToken'
+     */
+    @Test
+    public void gitAccessTokenTest() {
+        // TODO: test gitAccessToken
+    }
+
+    /**
      * Test the property 'exportTriggers'
      */
     @Test

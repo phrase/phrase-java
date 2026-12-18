@@ -43,6 +43,10 @@ public class RepoSyncUpdateParameters {
   @SerializedName(SERIALIZED_NAME_ACCESS_TOKEN)
   private String accessToken;
 
+  public static final String SERIALIZED_NAME_GIT_ACCESS_TOKEN = "git_access_token";
+  @SerializedName(SERIALIZED_NAME_GIT_ACCESS_TOKEN)
+  private String gitAccessToken;
+
   /**
    * Gets or Sets exportTriggers
    */
@@ -154,9 +158,11 @@ public class RepoSyncUpdateParameters {
   }
 
    /**
-   * Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns &#x60;422&#x60; for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the &#x60;access_token&#x60; query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. 
+   * Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns &#x60;422&#x60; for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the &#x60;access_token&#x60; query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. This parameter is deprecated. Please use &#x60;git_access_token&#x60; instead. 
    * @return accessToken
+   * @deprecated
   **/
+  @Deprecated
   @javax.annotation.Nullable
 
   public String getAccessToken() {
@@ -166,6 +172,28 @@ public class RepoSyncUpdateParameters {
 
   public void setAccessToken(String accessToken) {
     this.accessToken = accessToken;
+  }
+
+
+  public RepoSyncUpdateParameters gitAccessToken(String gitAccessToken) {
+    
+    this.gitAccessToken = gitAccessToken;
+    return this;
+  }
+
+   /**
+   * Git access token for the repository. Always used as the git credential, regardless of how the request is authenticated. When both &#x60;access_token&#x60; and &#x60;git_access_token&#x60; are supplied, &#x60;git_access_token&#x60; takes precedence. Submitting a blank value returns a 422 error. Never returned in the response. 
+   * @return gitAccessToken
+  **/
+  @javax.annotation.Nullable
+
+  public String getGitAccessToken() {
+    return gitAccessToken;
+  }
+
+
+  public void setGitAccessToken(String gitAccessToken) {
+    this.gitAccessToken = gitAccessToken;
   }
 
 
@@ -232,13 +260,14 @@ public class RepoSyncUpdateParameters {
     return Objects.equals(this.name, repoSyncUpdateParameters.name) &&
         Objects.equals(this.ownerId, repoSyncUpdateParameters.ownerId) &&
         Objects.equals(this.accessToken, repoSyncUpdateParameters.accessToken) &&
+        Objects.equals(this.gitAccessToken, repoSyncUpdateParameters.gitAccessToken) &&
         Objects.equals(this.exportTriggers, repoSyncUpdateParameters.exportTriggers) &&
         Objects.equals(this.exportSchedule, repoSyncUpdateParameters.exportSchedule);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, ownerId, accessToken, exportTriggers, exportSchedule);
+    return Objects.hash(name, ownerId, accessToken, gitAccessToken, exportTriggers, exportSchedule);
   }
 
   @Override
@@ -248,6 +277,7 @@ public class RepoSyncUpdateParameters {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    ownerId: ").append(toIndentedString(ownerId)).append("\n");
     sb.append("    accessToken: ").append(toIndentedString(accessToken)).append("\n");
+    sb.append("    gitAccessToken: ").append(toIndentedString(gitAccessToken)).append("\n");
     sb.append("    exportTriggers: ").append(toIndentedString(exportTriggers)).append("\n");
     sb.append("    exportSchedule: ").append(toIndentedString(exportSchedule)).append("\n");
     sb.append("}");
