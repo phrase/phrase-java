@@ -7,7 +7,7 @@ The parent key's public identifier and name. Set for child keys.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** | The parent key&#39;s public identifier (code). |  [optional]
+**id** | **String** | The parent key&#39;s public identifier (code). | 
 **name** | **String** | The parent key&#39;s name. |  [optional]
 
 

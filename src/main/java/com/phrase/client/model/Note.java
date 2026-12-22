@@ -58,7 +58,7 @@ public class Note {
    * Unique code identifying the note.
    * @return id
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getId() {
     return id;

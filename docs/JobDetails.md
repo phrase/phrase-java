@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **name** | **String** |  |  [optional]
 **briefing** | **String** |  |  [optional]
 **dueDate** | [**OffsetDateTime**](OffsetDateTime.md) |  |  [optional]

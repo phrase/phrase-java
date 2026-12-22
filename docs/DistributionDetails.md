@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **name** | **String** |  |  [optional]
 **project** | [**ProjectShort**](ProjectShort.md) |  |  [optional]
 **platforms** | **List&lt;String&gt;** |  |  [optional]

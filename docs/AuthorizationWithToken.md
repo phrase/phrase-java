@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **note** | **String** |  |  [optional]
 **tokenLastEight** | **String** |  |  [optional]
 **hashedToken** | **String** |  |  [optional]

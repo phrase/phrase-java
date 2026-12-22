@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **name** | **String** |  |  [optional]
 **code** | **String** |  |  [optional]
 **_default** | **Boolean** |  |  [optional]

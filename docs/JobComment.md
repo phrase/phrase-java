@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **message** | **String** |  |  [optional]
 **jobId** | **String** |  |  [optional]
 **user** | [**UserPreview**](UserPreview.md) |  |  [optional]

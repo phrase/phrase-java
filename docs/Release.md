@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **version** | **Integer** |  |  [optional]
 **appMinVersion** | **String** |  |  [optional]
 **appMaxVersion** | **String** |  |  [optional]

@@ -49,7 +49,7 @@ public class TranslationKeyLinkedKeyParent {
    * The parent key&#39;s public identifier (code).
    * @return id
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getId() {
     return id;

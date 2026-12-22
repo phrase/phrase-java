@@ -76,7 +76,7 @@ public class JobTemplate {
    * Get id
    * @return id
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getId() {
     return id;

@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **branch** | **String** |  |  [optional]
 **cronSchedule** | **String** | Cron schedule for the scheduler. Read more about the format of this field at https://en.wikipedia.org/wiki/Cron |  [optional]
 **timeZone** | **String** | Time zone for the scheduler |  [optional]

@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **webhookId** | **String** |  |  [optional]
 **responseStatusCode** | **Integer** |  |  [optional]
 **deliveredAt** | [**OffsetDateTime**](OffsetDateTime.md) |  |  [optional]

@@ -231,7 +231,7 @@ public class AutomationEvent {
    * Unique identifier of the automation event.
    * @return id
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getId() {
     return id;

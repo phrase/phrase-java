@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **name** | **String** |  |  [optional]
 **termsCount** | **Integer** | Number of terms in the glossary. |  [optional]
 **projects** | [**List&lt;ProjectShort&gt;**](ProjectShort.md) |  |  [optional]

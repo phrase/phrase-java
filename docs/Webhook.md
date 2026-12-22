@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  |  [optional]
+**id** | **String** |  | 
 **callbackUrl** | **String** |  |  [optional]
 **description** | **String** |  |  [optional]
 **events** | **List&lt;String&gt;** |  |  [optional]

@@ -6,7 +6,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** | Unique identifier of the automation event. |  [optional]
+**id** | **String** | Unique identifier of the automation event. | 
 **automationId** | **String** | Identifier of the automation that produced this event. |  [optional]
 **state** | [**StateEnum**](#StateEnum) | Outcome of the automation run. |  [optional]
 **triggeredBy** | [**TriggeredByEnum**](#TriggeredByEnum) | What caused the automation to run. |  [optional]
